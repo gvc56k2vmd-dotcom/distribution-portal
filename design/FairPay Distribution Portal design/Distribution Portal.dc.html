@@ -130,7 +130,7 @@ html[data-theme="dark"]{--bg:#080d14;--surface:#101a26;--surface-2:#172333;--sur
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px">
-        <sc-for list="{{ dashKpis }}" as="k" hint-placeholder-count="4">
+        <sc-for list="{{ dashKpis }}" as="k" hint-placeholder-count="5">
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px">
             <div style="width:42px;height:42px;border-radius:11px;background:{{ k.soft }};color:{{ k.col }};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="display:flex;width:20px;height:20px">{{ k.icon }}</span></div>
             <div style="min-width:0"><div style="font-size:21px;font-weight:800;line-height:1.15">{{ k.value }}</div><div style="font-size:12px;color:var(--text-muted);font-weight:600">{{ k.label }}</div></div>
@@ -834,12 +834,14 @@ class Component extends DCLogic {
       out.greeting='Good morning, '+identities[role][0].split(' ')[0];
       out.todayLine='Monday 20 July 2026 · '+(isExec?'Network-wide view':role==='TDR'?'Your territory':'Bree Street Rank');
       out.quickLinks=[{label:'New POS sale',icon:ic('receipt'),onClick:this.nav('pos')},{label:'Daily recon',icon:ic('tasks'),onClick:this.nav('dailyrecon')},{label:'Card lookup',icon:ic('search'),onClick:this.nav('lookup')}];
+      const cardsSoldMtd=1028, cardSalePrice=50;
       out.dashKpis=[
         {label:'Active agents',value:'13',icon:ic('users'),soft:'var(--primary-soft)',col:'var(--primary)'},
         {label:'Total customers',value:'12,418',icon:ic('user'),soft:'var(--green-soft)',col:'var(--green)'},
-        {label:'Cards sold MTD',value:'1,028',icon:ic('card'),soft:'var(--amber-soft)',col:'var(--amber)'},
+        {label:'Cards sold MTD',value:cardsSoldMtd.toLocaleString('en-US'),icon:ic('card'),soft:'var(--amber-soft)',col:'var(--amber)'},
+        {label:'Card sales value MTD',value:this.money(cardsSoldMtd*cardSalePrice),icon:ic('receipt'),soft:'var(--green-soft)',col:'var(--green)'},
         {label:'HQ wallet balance',value:'R 284,610',icon:ic('wallet'),soft:'var(--primary-soft)',col:'var(--primary)'}];
-      out.cardsMtd='1,028';
+      out.cardsMtd=cardsSoldMtd.toLocaleString('en-US');
       out.chartCards=this.gradBar(this.series(31,600,220),this.months(),640,210);
       out.chartGrowth=this.areaLine(this.series(17,7000,900).map((v,i,a)=>a.slice(0,i+1).reduce((s,x)=>s+x/10,4000)),this.months(),420,210,v=>(v/1000).toFixed(0)+'k');
       out.dashActivity=[
