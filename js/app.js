@@ -1,6 +1,8 @@
+const params = new URLSearchParams(window.location.search);
+
 const state = {
-  authed: false,
-  route: "dashboard",
+  authed: params.has("preview"),
+  route: params.get("view") || "dashboard",
   query: "",
   region: "all",
   status: "all",

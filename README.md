@@ -21,6 +21,8 @@ npm start
 4. Open [http://localhost:5173](http://localhost:5173) in your browser.
 5. On the sign-in screen, click **Open portal**. Any password works; this is a front-end preview with sample data.
 
+To skip sign-in and jump straight into the portal, open [http://localhost:5173/?preview=1](http://localhost:5173/?preview=1). Add `&view=agents`, `&view=products`, `&view=float`, `&view=sales`, or `&view=targets` to land on a specific screen.
+
 You can then move through Overview, Agents, Products, Float, Sales ledger, and Targets.
 
 ## What this mock covers
