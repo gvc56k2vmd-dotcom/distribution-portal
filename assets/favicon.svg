@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IMS Ventures">
+  <rect width="64" height="64" rx="14" fill="#003e52"/>
+  <g transform="translate(14 12)">
+    <polygon points="18,2 32,10 32,18 18,26 4,18 4,10" fill="#1DCAD3" opacity="0.95"/>
+    <polygon points="8,16 22,24 22,32 8,40 0,32 0,24" fill="#7eb8c9" opacity="0.9"/>
+    <polygon points="28,16 36,24 36,32 22,40 14,32 14,24" fill="#0292B7" opacity="0.95"/>
+  </g>
+</svg>

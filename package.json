@@ -1,0 +1,10 @@
+{
+  "name": "distribution-portal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "IMS Ventures mock distribution portal",
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "start": "python3 -m http.server 5173"
+  }
+}
