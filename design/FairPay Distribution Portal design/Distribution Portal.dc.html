@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./dist-api-bridge.js?v=dist-v1"></script>
+<template id="__bundler_thumbnail" data-bg-color="#00538A">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00538A"/><stop offset="100%" stop-color="#006BB3"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<rect x="480" y="290" width="240" height="220" rx="36" fill="rgba(255,255,255,.14)"/>
+<text x="600" y="435" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="96" fill="#ffffff">FP</text>
+<text x="600" y="580" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="34" fill="rgba(255,255,255,.75)">Distribution Portal</text>
+</svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1b5497}a:hover{color:#16457c}
+:root{--bg:#f4f6f9;--surface:#ffffff;--surface-2:#eef2f7;--surface-3:#f8fafc;--border:#e4e9f0;--border-strong:#d2dae5;--text:#0f1d33;--text-muted:#647189;--text-faint:#97a3b6;--primary:#1b5497;--primary-fg:#ffffff;--primary-soft:#e7f0fa;--primary-strong:#16457c;--red:#c4202f;--red-soft:#fbe8ea;--green:#15803d;--green-soft:#dcf5e4;--amber:#b45309;--amber-soft:#fcefd4;--shadow:0 1px 2px rgba(15,29,51,.05),0 1px 3px rgba(15,29,51,.04);--shadow-md:0 4px 14px -4px rgba(15,29,51,.12);--shadow-lg:0 18px 50px -16px rgba(15,29,51,.32);--ring:rgba(27,84,151,.18)}
+html[data-theme="dark"]{--bg:#080d14;--surface:#101a26;--surface-2:#172333;--surface-3:#0c141e;--border:#1f2c3c;--border-strong:#2c3c50;--text:#e8eef6;--text-muted:#90a1b8;--text-faint:#5e6e84;--primary:#4f8edb;--primary-fg:#06101c;--primary-soft:rgba(79,142,219,.15);--primary-strong:#6ba4e8;--red:#f0717c;--red-soft:rgba(240,113,124,.16);--green:#48d685;--green-soft:rgba(72,214,133,.15);--amber:#f5b740;--amber-soft:rgba(245,183,64,.15);--shadow:0 1px 3px rgba(0,0,0,.5);--shadow-md:0 6px 20px -6px rgba(0,0,0,.55);--shadow-lg:0 22px 60px -18px rgba(0,0,0,.7);--ring:rgba(79,142,219,.32)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:6px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-track{background:transparent}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif">
+
+<!-- ============ LOGIN ============ -->
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr">
+    <div style="background:linear-gradient(150deg,#00538A 0%,#1b5497 55%,#006BB3 100%);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;letter-spacing:.5px">FP</div>
+        <div><div style="font-weight:800;font-size:16px">SANTACO FairPay</div><div style="font-size:12px;opacity:.7">Automated Fare Collection</div></div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;letter-spacing:2px;opacity:.65;margin-bottom:14px">DISTRIBUTION PORTAL</div>
+        <h1 style="margin:0 0 18px;font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.5px">Run the card network,<br>from rank to wallet.</h1>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:14.5px;opacity:.85;max-width:420px">
+          <div style="display:flex;gap:10px;align-items:center"><span style="display:flex;width:17px;height:17px">{{ iconCheckW }}</span>Agent network, onboarding &amp; KYC</div>
+          <div style="display:flex;gap:10px;align-items:center"><span style="display:flex;width:17px;height:17px">{{ iconCheckW }}</span>Transport card inventory, sales &amp; top-ups</div>
+          <div style="display:flex;gap:10px;align-items:center"><span style="display:flex;width:17px;height:17px">{{ iconCheckW }}</span>Wallets, deposits, commissions &amp; daily recon</div>
+        </div>
+      </div>
+      <div style="font-size:12px;opacity:.55">© 2026 SANTACO FairPay · Internal use only</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;padding:40px;background:var(--bg)">
+      <div style="width:100%;max-width:400px;animation:pop .35s ease">
+        <h2 style="margin:0 0 6px;font-size:24px;font-weight:800">Sign in</h2>
+        <p style="margin:0 0 26px;color:var(--text-muted);font-size:14px">Use your distribution portal credentials.</p>
+        <label style="display:block;font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px">Email</label>
+        <input value="{{ loginEmail }}" onChange="{{ setLoginEmail }}" placeholder="you@santaco.co.za" style="width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;outline:none;margin-bottom:16px" style-focus="border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)" />
+        <label style="display:block;font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px">Password</label>
+        <input type="password" value="{{ loginPass }}" onChange="{{ setLoginPass }}" placeholder="••••••••" style="width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;outline:none;margin-bottom:22px" style-focus="border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)" />
+        <button onClick="{{ doLogin }}" style="width:100%;padding:12px;border:none;border-radius:10px;background:var(--primary);color:var(--primary-fg);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer" style-hover="background:var(--primary-strong)">Sign in</button>
+        <div style="margin-top:18px;padding:13px 15px;border:1px dashed var(--border-strong);border-radius:10px;background:var(--surface-3);display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div><div style="font-size:12.5px;font-weight:700">Demo access</div><div style="font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace">admin@santaco.co.za</div></div>
+          <button onClick="{{ demoLogin }}" style="padding:8px 14px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="border-color:var(--primary);color:var(--primary)">Use demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ============ APP SHELL ============ -->
+<sc-if value="{{ showApp }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;min-height:100vh">
+  <!-- Sidebar -->
+  <div style="width:242px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+    <div style="padding:18px 18px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#00538A,#006BB3);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">FP</div>
+      <div><div style="font-weight:800;font-size:14px;line-height:1.2">FairPay</div><div style="font-size:11px;color:var(--text-muted)">Distribution Portal</div></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:10px 10px 16px">
+      <sc-for list="{{ navSections }}" as="sec" hint-placeholder-count="3">
+        <div style="padding:14px 10px 6px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--text-faint)">{{ sec.label }}</div>
+        <sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="4">
+          <div onClick="{{ it.onClick }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:{{ it.fw }};color:{{ it.color }};background:{{ it.bg }};margin-bottom:1px" style-hover="background:var(--surface-2)">
+            <span style="display:flex;width:16px;height:16px;flex-shrink:0">{{ it.icon }}</span>{{ it.label }}
+          </div>
+        </sc-for>
+      </sc-for>
+    </div>
+    <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px">
+      <button onClick="{{ toggleTheme }}" title="Toggle theme" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text-muted);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="border-color:var(--primary);color:var(--primary)"><span style="display:flex;width:14px;height:14px">{{ themeIcon }}</span>{{ themeLabel }}</button>
+      <button onClick="{{ doLogout }}" title="Sign out" style="display:flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text-muted);cursor:pointer" style-hover="border-color:var(--red);color:var(--red)"><span style="display:flex;width:14px;height:14px">{{ iconLogout }}</span></button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <!-- Topbar -->
+    <div style="height:60px;flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:30">
+      <div style="font-size:14px;font-weight:700;color:var(--text-muted)">{{ crumb }}</div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:3px;gap:2px">
+          <sc-for list="{{ rolePills }}" as="rp" hint-placeholder-count="3">
+            <button onClick="{{ rp.onClick }}" style="padding:5px 12px;border:none;border-radius:7px;background:{{ rp.bg }};color:{{ rp.color }};font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.4px;cursor:pointer;box-shadow:{{ rp.shadow }}">{{ rp.label }}</button>
+          </sc-for>
+        </div>
+        <div style="position:relative;display:flex;width:18px;height:18px;color:var(--text-muted);cursor:pointer">{{ iconBell }}<span style="position:absolute;top:-4px;right:-5px;min-width:14px;height:14px;border-radius:7px;background:var(--red);color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px">3</span></div>
+        <div style="display:flex;align-items:center;gap:9px">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">{{ userInitials }}</div>
+          <div><div style="font-size:12.5px;font-weight:700;line-height:1.2">{{ userName }}</div><div style="font-size:10.5px;color:var(--text-faint)">{{ roleLabel }}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;padding:22px;animation:fadeIn .25s ease" key="{{ view }}">
+
+    <!-- ===== DASHBOARD ===== -->
+    <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,#00538A,#006BB3);border-radius:16px;padding:24px 26px;color:#fff;margin-bottom:18px;box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><span style="display:flex;width:26px;height:26px">{{ iconHomeW }}</span></div>
+          <div><h1 style="margin:0;font-size:21px;font-weight:800">{{ greeting }}</h1><div style="font-size:13px;opacity:.75;margin-top:3px">{{ todayLine }}</div></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ quickLinks }}" as="q" hint-placeholder-count="3">
+            <button onClick="{{ q.onClick }}" style="display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:rgba(255,255,255,.2)"><span style="display:flex;width:14px;height:14px">{{ q.icon }}</span>{{ q.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px">
+        <sc-for list="{{ dashKpis }}" as="k" hint-placeholder-count="4">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px">
+            <div style="width:42px;height:42px;border-radius:11px;background:{{ k.soft }};color:{{ k.col }};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="display:flex;width:20px;height:20px">{{ k.icon }}</span></div>
+            <div style="min-width:0"><div style="font-size:21px;font-weight:800;line-height:1.15">{{ k.value }}</div><div style="font-size:12px;color:var(--text-muted);font-weight:600">{{ k.label }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:18px">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-weight:800;font-size:14.5px">Cards Sold — last 12 months</div><span style="font-size:11.5px;color:var(--text-faint);font-weight:700">MTD: {{ cardsMtd }}</span></div>
+          {{ chartCards }}
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)">
+          <div style="font-weight:800;font-size:14.5px;margin-bottom:14px">Customer growth</div>
+          {{ chartGrowth }}
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden">
+        <div style="padding:16px 20px;font-weight:800;font-size:14.5px;border-bottom:1px solid var(--border)">Recent activity</div>
+        <sc-for list="{{ dashActivity }}" as="a" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:13px;padding:12px 20px;border-bottom:1px solid var(--border);font-size:13px">
+            <div style="width:32px;height:32px;border-radius:9px;background:{{ a.soft }};color:{{ a.col }};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="display:flex;width:15px;height:15px">{{ a.icon }}</span></div>
+            <div style="flex:1;min-width:0"><span style="font-weight:700">{{ a.who }}</span> <span style="color:var(--text-muted)">{{ a.what }}</span></div>
+            <div style="font-size:11.5px;color:var(--text-faint);white-space:nowrap">{{ a.when }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== GENERIC LIST MODULE ===== -->
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,#00538A,#006BB3);border-radius:16px;padding:22px 26px;color:#fff;margin-bottom:18px;box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:15px">
+          <div style="width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><span style="display:flex;width:24px;height:24px">{{ modIcon }}</span></div>
+          <div><h1 style="margin:0;font-size:20px;font-weight:800">{{ modTitle }}</h1><div style="font-size:13px;opacity:.75;margin-top:2px">{{ modSubtitle }}</div></div>
+        </div>
+        <sc-if value="{{ modCta }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ openCreate }}" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border:none;border-radius:10px;background:#fff;color:#00538A;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:var(--shadow)" style-hover="transform:translateY(-1px)"><span style="display:flex;width:15px;height:15px">{{ iconPlus }}</span>{{ modCta }}</button>
+        </sc-if>
+      </div>
+      <sc-if value="{{ hasModKpis }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-bottom:18px">
+          <sc-for list="{{ modKpis }}" as="k" hint-placeholder-count="4">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px 17px;box-shadow:var(--shadow)">
+              <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;margin-bottom:5px">{{ k.label }}</div>
+              <div style="font-size:19px;font-weight:800;color:{{ k.col }}">{{ k.value }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:visible">
+        <div style="padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="position:relative;width:280px;max-width:100%">
+            <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);display:flex;width:14px;height:14px;color:var(--text-faint)">{{ iconSearch }}</span>
+            <input value="{{ searchQ }}" onChange="{{ setSearch }}" placeholder="{{ modSearchPh }}" style="width:100%;padding:9px 12px 9px 33px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;outline:none" style-focus="border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)" />
+          </div>
+          <sc-if value="{{ hasStatusFilter }}" hint-placeholder-val="{{ false }}">
+            <select value="{{ statusFilter }}" onChange="{{ setStatusFilter }}" style="padding:9px 30px 9px 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;outline:none;cursor:pointer">
+              <option value="all">All statuses</option>
+              <sc-for list="{{ statusOptions }}" as="s"><option value="{{ s }}">{{ s }}</option></sc-for>
+            </select>
+          </sc-if>
+          <div style="margin-left:auto;font-size:12px;color:var(--text-faint);font-weight:700">{{ resultCount }}</div>
+        </div>
+        <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;min-width:760px">
+          <thead><tr>
+            <sc-for list="{{ modHeaders }}" as="h"><th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border);white-space:nowrap">{{ h }}</th></sc-for>
+            <th style="text-align:right;padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border)">ACTIONS</th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ modRows }}" as="r" hint-placeholder-count="6">
+              <tr style="border-bottom:1px solid var(--border)" style-hover="background:var(--surface-3)">
+                <sc-for list="{{ r.cells }}" as="c">
+                  <td style="padding:11px 16px;font-size:13px;white-space:nowrap">
+                    <sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.onClick }}" style="border:none;background:none;padding:0;margin:0;font:inherit;font-weight:{{ c.fw }};font-family:{{ c.ff }};color:{{ c.col }};font-size:{{ c.fs }};cursor:pointer;text-align:left" style-hover="text-decoration:underline">{{ c.t }}</button></sc-if>
+                    <sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:800;background:{{ c.bg }};color:{{ c.fg }}">{{ c.t }}</span></sc-if>
+                    <sc-if value="{{ c.plain }}" hint-placeholder-val="{{ true }}"><span style="font-weight:{{ c.fw }};font-family:{{ c.ff }};color:{{ c.col }};font-size:{{ c.fs }}">{{ c.t }}</span></sc-if>
+                  </td>
+                </sc-for>
+                <td style="padding:11px 16px;text-align:right;white-space:nowrap">
+                  <div style="display:inline-flex;gap:2px">
+                    <button onClick="{{ r.onView }}" title="View" style="width:29px;height:29px;border:none;border-radius:8px;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface-2);color:var(--primary)"><span style="display:flex;width:15px;height:15px">{{ iconEye }}</span></button>
+                    <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.onEdit }}" title="Edit" style="width:29px;height:29px;border:none;border-radius:8px;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface-2);color:var(--primary)"><span style="display:flex;width:15px;height:15px">{{ iconPencil }}</span></button></sc-if>
+                    <sc-if value="{{ r.canDelete }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.onDelete }}" title="Delete" style="width:29px;height:29px;border:none;border-radius:8px;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--red-soft);color:var(--red)"><span style="display:flex;width:15px;height:15px">{{ iconTrash }}</span></button></sc-if>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        </div>
+        <sc-if value="{{ modEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:52px 20px;text-align:center">
+            <div style="width:52px;height:52px;border-radius:14px;background:var(--surface-2);color:var(--text-faint);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px"><span style="display:flex;width:24px;height:24px">{{ modIconMuted }}</span></div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px">Nothing found</div>
+            <div style="font-size:13px;color:var(--text-muted)">Try adjusting your search or filters.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showPager }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:13px 18px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border)">
+            <div style="font-size:12.5px;color:var(--text-muted);font-weight:600">{{ pageLabel }}</div>
+            <div style="display:flex;gap:8px">
+              <button onClick="{{ prevPage }}" disabled="{{ prevDisabled }}" style="display:flex;align-items:center;gap:5px;padding:7px 13px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;opacity:{{ prevOpacity }}" style-hover="border-color:var(--primary)"><span style="display:flex;width:13px;height:13px">{{ iconChevL }}</span>Previous</button>
+              <button onClick="{{ nextPage }}" disabled="{{ nextDisabled }}" style="display:flex;align-items:center;gap:5px;padding:7px 13px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;opacity:{{ nextOpacity }}" style-hover="border-color:var(--primary)">Next<span style="display:flex;width:13px;height:13px">{{ iconChevR }}</span></button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== APPLICATION DETAIL PAGE ===== -->
+    <sc-if value="{{ isApplicationDetail }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ backToApplications }}" style="display:inline-flex;align-items:center;gap:7px;padding:0;border:none;background:none;color:var(--primary);font:inherit;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:16px" style-hover="opacity:.8"><span style="display:flex;width:14px;height:14px">{{ iconChevL }}</span>Back to Applications</button>
+      <div style="background:linear-gradient(135deg,#00538A,#006BB3);border-radius:16px;padding:24px 26px;color:#fff;margin-bottom:18px;box-shadow:var(--shadow-md);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">{{ appDetailInitials }}</div>
+          <div>
+            <h1 style="margin:0;font-size:22px;font-weight:800">{{ appDetailName }}</h1>
+            <div style="font-size:13px;opacity:.8;margin-top:4px;font-family:'JetBrains Mono',monospace">{{ appDetailRef }}</div>
+          </div>
+        </div>
+        <span style="display:inline-block;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800;background:{{ appDetailStatusBg }};color:{{ appDetailStatusFg }}">{{ appDetailStatus }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:960px">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
+          <div style="font-weight:800;font-size:15px;margin-bottom:16px">Applicant details</div>
+          <sc-for list="{{ appDetailPersonal }}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px"><span style="color:var(--text-muted);font-weight:600">{{ f.k }}</span><span style="font-weight:700;text-align:right">{{ f.v }}</span></div>
+          </sc-for>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
+          <div style="font-weight:800;font-size:15px;margin-bottom:16px">Application &amp; assignment</div>
+          <sc-for list="{{ appDetailAssignment }}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px"><span style="color:var(--text-muted);font-weight:600">{{ f.k }}</span><span style="font-weight:700;text-align:right">{{ f.v }}</span></div>
+          </sc-for>
+          <div style="margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--surface-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+            <div><div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px">Wallet connected</div><div style="font-size:13px;font-weight:600;color:var(--text-muted)">Omnea / CHIPS registration</div></div>
+            <span style="display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;background:{{ appDetailWalletBg }};color:{{ appDetailWalletFg }}">{{ appDetailWalletLabel }}</span>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ appDetailApprovable }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;max-width:960px">
+          <button onClick="{{ doRejectApp }}" style="padding:11px 20px;border:1px solid var(--red);border-radius:10px;background:transparent;color:var(--red);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer" style-hover="background:var(--red-soft)">Reject application</button>
+          <button onClick="{{ doApproveApp }}" style="padding:11px 20px;border:none;border-radius:10px;background:var(--green);color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer" style-hover="opacity:.9">Approve application</button>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- ===== WALLET ===== -->
+    <sc-if value="{{ isWallet }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px">
+        <div style="background:linear-gradient(135deg,#00538A,#006BB3);border-radius:16px;padding:22px;color:#fff;box-shadow:var(--shadow-md)">
+          <div style="font-size:12px;font-weight:800;letter-spacing:1px;opacity:.7;margin-bottom:8px">HQ WALLET BALANCE</div>
+          <div style="font-size:30px;font-weight:800">{{ hqBalance }}</div>
+          <div style="font-size:12px;opacity:.7;margin-top:6px">Omnea / CHIPS · synced {{ chipsSynced }}</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)">
+          <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--text-faint);margin-bottom:8px">LIVE CHIPS BALANCE</div>
+          <div style="font-size:30px;font-weight:800;color:var(--green)">{{ chipsBalance }}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px">Cached 30s per wallet UUID</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)">
+          <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--text-faint);margin-bottom:8px">PENDING DEPOSITS</div>
+          <div style="font-size:30px;font-weight:800;color:var(--amber)">{{ pendingDeps }}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px">{{ pendingDepsValue }} awaiting review</div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px">
+        <div style="padding:16px 20px;font-weight:800;font-size:14.5px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">Agent wallets<span style="font-size:11.5px;color:var(--text-faint);font-weight:700">EXECUTIVE actions</span></div>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:700px">
+          <thead><tr><th style="text-align:left;padding:10px 20px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border)">AGENT ORG</th><th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border)">ORG CODE</th><th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border)">BALANCE</th><th style="text-align:left;padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border)">LAST MOVEMENT</th><th style="text-align:right;padding:10px 20px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border)">ACTIONS</th></tr></thead>
+          <tbody><sc-for list="{{ agentWallets }}" as="w" hint-placeholder-count="5">
+            <tr style="border-bottom:1px solid var(--border)" style-hover="background:var(--surface-3)">
+              <td style="padding:11px 20px;font-size:13px;font-weight:700">{{ w.name }}</td>
+              <td style="padding:11px 16px;font-size:12.5px;font-family:'JetBrains Mono',monospace;color:var(--text-muted)">{{ w.code }}</td>
+              <td style="padding:11px 16px;font-size:13px;font-weight:800">{{ w.balance }}</td>
+              <td style="padding:11px 16px;font-size:12.5px;color:var(--text-muted)">{{ w.last }}</td>
+              <td style="padding:11px 20px;text-align:right"><sc-if value="{{ isExec }}" hint-placeholder-val="{{ true }}"><button onClick="{{ w.onAdd }}" style="padding:6px 13px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--primary);font:inherit;font-size:12px;font-weight:800;cursor:pointer" style-hover="border-color:var(--primary);background:var(--primary-soft)">Add funds</button></sc-if></td>
+            </tr>
+          </sc-for></tbody>
+        </table></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden">
+        <div style="padding:16px 20px;font-weight:800;font-size:14.5px;border-bottom:1px solid var(--border)">Transaction ledger</div>
+        <sc-for list="{{ walletLedger }}" as="t" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;gap:13px;padding:12px 20px;border-bottom:1px solid var(--border);font-size:13px">
+            <div style="width:30px;height:30px;border-radius:9px;background:{{ t.soft }};color:{{ t.col }};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:14px">{{ t.sign }}</div>
+            <div style="flex:1;min-width:0"><div style="font-weight:700">{{ t.reason }}</div><div style="font-size:11.5px;color:var(--text-faint)">{{ t.meta }}</div></div>
+            <div style="font-weight:800;color:{{ t.col }}">{{ t.amount }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== ANALYTICS ===== -->
+    <sc-if value="{{ isAnalytics }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+        <sc-for list="{{ anaTabs }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ anaMos }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-bottom:18px">
+          <sc-for list="{{ mosKpis }}" as="k" hint-placeholder-count="4">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:15px 17px;box-shadow:var(--shadow)"><div style="font-size:11.5px;color:var(--text-muted);font-weight:700;margin-bottom:5px">{{ k.label }}</div><div style="font-size:20px;font-weight:800">{{ k.value }}</div><div style="font-size:11.5px;font-weight:800;color:{{ k.col }};margin-top:3px">{{ k.delta }}</div></div>
+          </sc-for>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px">
+          <div style="font-weight:800;font-size:14.5px;margin-bottom:14px">Month-on-month revenue</div>{{ chartMos }}
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)">
+          <div style="font-weight:800;font-size:14.5px;margin-bottom:14px">Revenue by location</div>
+          <sc-for list="{{ mosLocations }}" as="l" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:11px">
+              <div style="width:150px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.name }}</div>
+              <div style="flex:1;height:9px;background:var(--surface-2);border-radius:5px;overflow:hidden"><div style="height:100%;width:{{ l.pct }};background:linear-gradient(90deg,#00538A,#4f8edb);border-radius:5px"></div></div>
+              <div style="width:95px;text-align:right;font-size:12.5px;font-weight:800">{{ l.value }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ anaCards }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)"><div style="font-weight:800;font-size:14.5px;margin-bottom:14px">Card sales volume</div>{{ chartCardSales }}</div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)"><div style="font-weight:800;font-size:14.5px;margin-bottom:14px">Top-up value</div>{{ chartTopups }}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px">
+          <sc-for list="{{ cardStats }}" as="k" hint-placeholder-count="4">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:15px 17px;box-shadow:var(--shadow)"><div style="font-size:11.5px;color:var(--text-muted);font-weight:700;margin-bottom:5px">{{ k.label }}</div><div style="font-size:20px;font-weight:800">{{ k.value }}</div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ anaGrowth }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)">
+          <div style="font-weight:800;font-size:14.5px;margin-bottom:14px">Cumulative customer registrations</div>{{ chartGrowthBig }}
+        </div>
+      </sc-if>
+      <sc-if value="{{ anaExec }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden">
+          <div style="padding:16px 20px;font-weight:800;font-size:14.5px;border-bottom:1px solid var(--border)">12-month executive summary</div>
+          <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:760px">
+            <thead><tr><sc-for list="{{ execHeaders }}" as="h"><th style="text-align:left;padding:10px 18px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-faint);border-bottom:1px solid var(--border)">{{ h }}</th></sc-for></tr></thead>
+            <tbody><sc-for list="{{ execRows }}" as="r" hint-placeholder-count="6">
+              <tr style="border-bottom:1px solid var(--border)" style-hover="background:var(--surface-3)">
+                <td style="padding:10px 18px;font-size:13px;font-weight:700">{{ r.month }}</td>
+                <td style="padding:10px 18px;font-size:13px">{{ r.cards }}</td>
+                <td style="padding:10px 18px;font-size:13px">{{ r.topups }}</td>
+                <td style="padding:10px 18px;font-size:13px">{{ r.pos }}</td>
+                <td style="padding:10px 18px;font-size:13px">{{ r.comm }}</td>
+                <td style="padding:10px 18px;font-size:13px;font-weight:700">{{ r.customers }}</td>
+              </tr>
+            </sc-for></tbody>
+          </table></div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- ===== CARD LOOKUP ===== -->
+    <sc-if value="{{ isLookup }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:680px;margin:30px auto 0;text-align:center">
+        <div style="width:56px;height:56px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px"><span style="display:flex;width:26px;height:26px">{{ iconCard }}</span></div>
+        <h1 style="margin:0 0 6px;font-size:22px;font-weight:800">Card Lookup</h1>
+        <p style="margin:0 0 22px;color:var(--text-muted);font-size:14px">Search by partial PAN or customer name across cards and transactions.</p>
+        <div style="position:relative;text-align:left">
+          <span style="position:absolute;left:15px;top:50%;transform:translateY(-50%);display:flex;width:17px;height:17px;color:var(--text-faint)">{{ iconSearch }}</span>
+          <input value="{{ lookupQ }}" onChange="{{ setLookupQ }}" placeholder="e.g. 5301 22•• or Thandi" style="width:100%;padding:14px 16px 14px 44px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);font:inherit;font-size:15px;outline:none;box-shadow:var(--shadow)" style-focus="border-color:var(--primary);box-shadow:0 0 0 4px var(--ring)" />
+        </div>
+        <div style="margin-top:20px;text-align:left;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ lookupResults }}" as="c" hint-placeholder-count="2">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:15px;flex-wrap:wrap">
+              <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px">{{ c.pan }}</div>
+              <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:800;background:{{ c.bg }};color:{{ c.fg }}">{{ c.status }}</span>
+              <div style="font-size:13px;color:var(--text-muted)">{{ c.customer }}</div>
+              <div style="font-size:13px;color:var(--text-muted)">Agent: {{ c.agent }}</div>
+              <div style="margin-left:auto;font-weight:800;font-size:14px">{{ c.balance }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ lookupEmpty }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;color:var(--text-faint);font-size:13px;padding:18px">No matches — try a different PAN fragment or name.</div></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== REPORTS ===== -->
+    <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,#00538A,#006BB3);border-radius:16px;padding:22px 26px;color:#fff;margin-bottom:18px;box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:15px">
+          <div style="width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><span style="display:flex;width:24px;height:24px">{{ iconReportW }}</span></div>
+          <div><h1 style="margin:0;font-size:20px;font-weight:800">Reports</h1><div style="font-size:13px;opacity:.75;margin-top:2px">AI-generated executive slide reports (Gamma)</div></div>
+        </div>
+        <button onClick="{{ genReport }}" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border:none;border-radius:10px;background:#fff;color:#00538A;font:inherit;font-size:13px;font-weight:800;cursor:pointer" style-hover="transform:translateY(-1px)"><span style="display:flex;width:15px;height:15px">{{ iconPlus }}</span>Generate report</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ reportRows }}" as="r" hint-placeholder-count="3">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:15px;flex-wrap:wrap">
+            <div style="width:38px;height:38px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="display:flex;width:18px;height:18px">{{ iconReport }}</span></div>
+            <div style="flex:1;min-width:180px"><div style="font-weight:800;font-size:14px">{{ r.title }}</div><div style="font-size:12px;color:var(--text-muted)">{{ r.period }} · generated {{ r.when }}</div></div>
+            <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:800;background:{{ r.bg }};color:{{ r.fg }}">{{ r.status }}</span>
+            <button style="display:flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="border-color:var(--primary);color:var(--primary)"><span style="display:flex;width:13px;height:13px">{{ iconDownload }}</span>Open</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== PROFILE ===== -->
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:960px">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
+          <div style="font-weight:800;font-size:15px;margin-bottom:16px">Personal details</div>
+          <sc-for list="{{ profileFields }}" as="f" hint-placeholder-count="4">
+            <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px">{{ f.label }}</label><input value="{{ f.value }}" readOnly="{{ true }}" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;outline:none" /></div>
+          </sc-for>
+          <button onClick="{{ toastSaved }}" style="padding:10px 18px;border:none;border-radius:9px;background:var(--primary);color:var(--primary-fg);font:inherit;font-size:13px;font-weight:800;cursor:pointer" style-hover="background:var(--primary-strong)">Save changes</button>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)">
+          <div style="font-weight:800;font-size:15px;margin-bottom:16px">Organisation</div>
+          <sc-for list="{{ orgFields }}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text-muted);font-weight:600">{{ f.label }}</span><span style="font-weight:700;text-align:right">{{ f.value }}</span></div>
+          </sc-for>
+          <div style="margin-top:18px;font-weight:800;font-size:15px;margin-bottom:12px">Change password</div>
+          <input type="password" placeholder="Current password" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;outline:none;margin-bottom:10px" />
+          <input type="password" placeholder="New password" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;outline:none;margin-bottom:14px" />
+          <button onClick="{{ toastPass }}" style="padding:10px 18px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:800;cursor:pointer" style-hover="border-color:var(--primary);color:var(--primary)">Update password</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== HELP ===== -->
+    <sc-if value="{{ isHelp }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:760px">
+        <h1 style="margin:0 0 6px;font-size:22px;font-weight:800">Help Centre</h1>
+        <p style="margin:0 0 20px;color:var(--text-muted);font-size:14px">Guides for the distribution team and field agents.</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ helpArticles }}" as="a" hint-placeholder-count="5">
+            <div onClick="{{ a.onClick }}" style="background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow);cursor:pointer" style-hover="border-color:var(--primary)">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:800;background:{{ a.bg }};color:{{ a.fg }}">{{ a.cat }}</span>
+                <div style="font-weight:800;font-size:14px;flex:1">{{ a.title }}</div>
+                <span style="display:flex;width:15px;height:15px;color:var(--text-faint);transform:rotate({{ a.rot }})">{{ iconChevD }}</span>
+              </div>
+              <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;font-size:13.5px;line-height:1.65;color:var(--text-muted)">{{ a.body }}</div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== DETAIL DIALOG ===== -->
+<sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDialogs }}" style="position:fixed;inset:0;background:rgba(8,13,20,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
+    <div onClick="{{ stopProp }}" style="width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:pop .22s ease">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:800;font-size:16px">{{ detailTitle }}</div>
+          <sc-if value="{{ detailSubtitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--text-muted);margin-top:3px;font-weight:600">{{ detailSubtitle }}</div></sc-if>
+        </div>
+        <button onClick="{{ closeDialogs }}" style="width:30px;height:30px;border:none;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:var(--surface-2)"><span style="display:flex;width:15px;height:15px">{{ iconX }}</span></button>
+      </div>
+      <div style="padding:8px 22px 16px">
+        <sc-for list="{{ detailFields }}" as="f" hint-placeholder-count="6">
+          <div style="display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px"><span style="color:var(--text-muted);font-weight:600;white-space:nowrap">{{ f.k }}</span><span style="font-weight:700;text-align:right">{{ f.v }}</span></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ detailApprovable }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:var(--surface)">
+          <button onClick="{{ doReject }}" style="padding:9px 18px;border:1px solid var(--red);border-radius:9px;background:transparent;color:var(--red);font:inherit;font-size:13px;font-weight:800;cursor:pointer" style-hover="background:var(--red-soft)">Reject</button>
+          <button onClick="{{ doApprove }}" style="padding:9px 18px;border:none;border-radius:9px;background:var(--green);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer" style-hover="opacity:.9">Approve</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===== FORM DIALOG ===== -->
+<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDialogs }}" style="position:fixed;inset:0;background:rgba(8,13,20,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
+    <div onClick="{{ stopProp }}" style="width:100%;max-width:672px;max-height:90vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);animation:pop .22s ease">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+        <div style="font-weight:800;font-size:16px">{{ formTitle }}</div>
+        <button onClick="{{ closeDialogs }}" style="width:30px;height:30px;border:none;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:var(--surface-2)"><span style="display:flex;width:15px;height:15px">{{ iconX }}</span></button>
+      </div>
+      <div style="padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <sc-for list="{{ formFields }}" as="f" hint-placeholder-count="6">
+          <div style="grid-column:{{ f.span }}">
+            <label style="display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px">{{ f.label }}</label>
+            <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
+              <select style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;outline:none;cursor:pointer"><sc-for list="{{ f.options }}" as="o"><option>{{ o }}</option></sc-for></select>
+            </sc-if>
+            <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}">
+              <input defaultValue="{{ f.value }}" placeholder="{{ f.ph }}" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-3);color:var(--text);font:inherit;font-size:13px;outline:none;font-family:{{ f.ff }}" style-focus="border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)" />
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:var(--surface)">
+        <button onClick="{{ closeDialogs }}" style="padding:9px 18px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer" style-hover="border-color:var(--text-muted)">Cancel</button>
+        <button onClick="{{ submitForm }}" style="padding:9px 18px;border:none;border-radius:9px;background:var(--primary);color:var(--primary-fg);font:inherit;font-size:13px;font-weight:800;cursor:pointer" style-hover="background:var(--primary-strong)">{{ formCta }}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===== DELETE CONFIRM ===== -->
+<sc-if value="{{ deleteOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDialogs }}" style="position:fixed;inset:0;background:rgba(8,13,20,.55);z-index:110;display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .18s ease">
+    <div onClick="{{ stopProp }}" style="width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);padding:24px;animation:pop .22s ease">
+      <div style="width:42px;height:42px;border-radius:12px;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center;margin-bottom:14px"><span style="display:flex;width:20px;height:20px">{{ iconAlert }}</span></div>
+      <div style="font-weight:800;font-size:16px;margin-bottom:6px">{{ deleteTitle }}</div>
+      <div style="font-size:13.5px;color:var(--text-muted);line-height:1.55;margin-bottom:20px">This will permanently remove <b style="color:var(--text)">{{ deleteName }}</b>. This action cannot be undone.</div>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button onClick="{{ closeDialogs }}" style="padding:9px 18px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer">Cancel</button>
+        <button onClick="{{ confirmDelete }}" style="padding:9px 18px;border:none;border-radius:9px;background:var(--red);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer" style-hover="opacity:.9">Delete</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ===== TOAST ===== -->
+<sc-if value="{{ toastMsg }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;background:#0f1d33;color:#fff;padding:12px 20px;border-radius:11px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;animation:toastIn .25s ease"><span style="display:flex;width:16px;height:16px;color:#48d685">{{ iconCheckG }}</span>{{ toastMsg }}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { auth:false, role:'EXECUTIVE', theme:'light', view:'dashboard', loginEmail:'', loginPass:'',
+    searchQ:'', statusFilter:'all', page:1, anaTab:'mos', lookupQ:'',
+    detail:null, form:null, del:null, toast:'', helpOpen:null, applicationDetail:null };
+
+  componentDidMount(){ document.documentElement.setAttribute('data-theme', this.state.theme); }
+
+  // ---------- utils ----------
+  seeded(n){ let s=n||7; return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+  money(v){ return 'R '+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  moneyShort(v){ return v>=1000000?'R '+(v/1000000).toFixed(1)+'M':v>=1000?'R '+(v/1000).toFixed(0)+'k':'R '+Math.round(v); }
+  icon(n,s){ const P={home:'M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9 21v-6h6v6',users:'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h6',pin:'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',cpu:'M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 9h6v6H9z',wrench:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z',card:'M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20',layers:'M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3',receipt:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1ZM8 7h8M8 11h8M8 15h5',wallet:'M21 12V7H5a2 2 0 0 1 0-4h14v4M3 5v14a2 2 0 0 0 2 2h16v-5M18 12a2 2 0 0 0 0 4h4v-4z',banknote:'M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 12h.01M18 12h.01',percent:'M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',tasks:'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',headset:'M3 11a9 9 0 0 1 18 0M21 16v2a2 2 0 0 1-2 2h-3M3 11v5a2 2 0 0 0 2 2h2v-7H4M20 11h-3v7h2a2 2 0 0 0 2-2v-5z',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10ZM9 12l2 2 4-4',report:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 17v-3M12 17v-6M16 17v-4',box:'M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.3 7 12 12l8.7-5M12 22V12',tag:'M12 2H2v10l9.3 9.3a2 2 0 0 0 2.8 0l7.2-7.2a2 2 0 0 0 0-2.8ZM7 7h.01',quote:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h3',brief:'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2ZM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2',user:'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42',moon:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',chevD:'m6 9 6 6 6-6',chevL:'m15 18-6-6 6-6',chevR:'m9 18 6-6-6-6',plus:'M12 5v14M5 12h14',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',pencil:'M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z',trash:'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6',x:'M18 6 6 18M6 6l12 12',check:'M20 6 9 17l-5-5',alert:'M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 6v6l4 2',send:'m22 2-7 20-4-9-9-4ZM22 2 11 13',download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',route:'M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 16V8a4 4 0 0 1 4-4h1M18 11v5a4 4 0 0 1-4 4h-1'};
+    return React.createElement('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round',style:{width:'100%',height:'100%'}},React.createElement('path',{d:P[n]||P.box}));
+  }
+  badgeCol(st){ const s=String(st).toUpperCase();
+    if(['ACTIVE','APPROVED','COMPLETED','SOLD','DELIVERED','RESOLVED','AVAILABLE','SENT','READY','PAID'].includes(s)) return ['var(--green-soft)','var(--green)'];
+    if(['PENDING','IN_REVIEW','IN REVIEW','IN_PROGRESS','IN PROGRESS','ASSIGNED','APPLICANT','OPEN','SCHEDULED','MEDIUM','GENERATING'].includes(s)) return ['var(--amber-soft)','var(--amber)'];
+    if(['REJECTED','DECLINED','FAILED','SUSPENDED','FAULTY','INACTIVE','URGENT','HIGH','CANCELLED','RETIRED'].includes(s)) return ['var(--red-soft)','var(--red)'];
+    return ['var(--surface-2)','var(--text-muted)'];
+  }
+  T(t,o){ o=o||{}; return {plain:true,t:String(t),fw:o.b?'700':'500',ff:o.m?"'JetBrains Mono',monospace":'inherit',col:o.mut?'var(--text-muted)':o.col||'var(--text)',fs:o.m?'12.5px':'13px'}; }
+  L(t,onClick,o){ o=o||{}; return {link:true,t:String(t),onClick, fw:o.b?'700':'600',ff:o.m?"'JetBrains Mono',monospace":'inherit',col:o.col||'var(--primary)',fs:o.m?'12.5px':'13px'}; }
+  B(st){ const c=this.badgeCol(st); return {badge:true,t:String(st).replace(/_/g,' '),bg:c[0],fg:c[1]}; }
+  W(ok){ return ok?{badge:true,t:'✓',bg:'var(--green-soft)',fg:'var(--green)'}:{badge:true,t:'✗',bg:'var(--red-soft)',fg:'var(--red)'}; }
+  S(src){ return src==='INTERNAL'?{badge:true,t:'Internal',bg:'var(--primary-soft)',fg:'var(--primary)'}:{badge:true,t:'External',bg:'var(--surface-2)',fg:'var(--text-muted)'}; }
+
+  // ---------- data ----------
+  agentApplications(){ if(this._apps) return this._apps;
+    this._apps=[
+      {id:'1',first:'Thabo',last:'Ndlovu',mobile:'+27 82 441 9021',email:'thabo.ndlovu@gmail.com',wallet:true,approved:true,source:'EXTERNAL',ref:'APP-0041',submitted:'20 Jul 2026',rank:'Bree Street Rank',tdr:'Nandi Buthelezi'},
+      {id:'2',first:'Nomsa',last:'Mokoena',mobile:'+27 83 210 4418',email:'nomsa.mokoena@outlook.com',wallet:false,approved:false,source:'EXTERNAL',ref:'APP-0042',submitted:'19 Jul 2026',rank:'Noord Street Rank',tdr:'James van Wyk'},
+      {id:'3',first:'Sipho',last:'Dlamini',mobile:'+27 84 332 7710',email:'sipho.dlamini@yahoo.com',wallet:true,approved:true,source:'EXTERNAL',ref:'APP-0043',submitted:'18 Jul 2026',rank:'Baragwanath Rank',tdr:'Thandi Mokoena'},
+      {id:'4',first:'Lerato',last:'Khumalo',mobile:'+27 81 902 3344',email:'lerato.khumalo@gmail.com',wallet:false,approved:true,source:'INTERNAL',ref:'APP-0044',submitted:'17 Jul 2026',rank:'Wanderers Rank',tdr:'Nandi Buthelezi'},
+      {id:'5',first:'Bongani',last:'Sithole',mobile:'+27 72 118 5567',email:'bongani.sithole@icloud.com',wallet:true,approved:true,source:'INTERNAL',ref:'APP-0045',submitted:'16 Jul 2026',rank:'MTN Taxi Rank',tdr:'James van Wyk'},
+      {id:'6',first:'Zanele',last:'Molefe',mobile:'+27 76 445 8890',email:'zanele.molefe@gmail.com',wallet:false,approved:false,source:'EXTERNAL',ref:'APP-0046',submitted:'15 Jul 2026',rank:'Pretoria CBD Rank',tdr:'Thandi Mokoena'},
+      {id:'7',first:'Mandla',last:'Ngcobo',mobile:'+27 79 667 2213',email:'mandla.ngcobo@proton.me',wallet:true,approved:true,source:'EXTERNAL',ref:'APP-0047',submitted:'14 Jul 2026',rank:'Germiston Rank',tdr:'Nandi Buthelezi'},
+      {id:'8',first:'Ayanda',last:'Mahlangu',mobile:'+27 78 334 9901',email:'ayanda.mahlangu@gmail.com',wallet:false,approved:false,source:'EXTERNAL',ref:'APP-0048',submitted:'13 Jul 2026',rank:'Soweto Depot',tdr:'James van Wyk'},
+    ];
+    return this._apps;
+  }
+  applicationDetail(a){
+    const st=a.approved?'APPROVED':'APPLICANT';
+    return {
+      id:'app'+a.id,name:a.first+' '+a.last,status:st,approvable:!a.approved,wallet:a.wallet,ref:a.ref,
+      first:a.first,last:a.last,mobile:a.mobile,email:a.email,rank:a.rank,tdr:a.tdr,submitted:a.submitted,source:a.source,
+      detailSubtitle:a.ref+' · '+st,
+      detail:[['Reference',a.ref],['First name',a.first],['Surname',a.last],['Mobile number',a.mobile],['Email address',a.email],['Taxi rank',a.rank],['Assigned TDR',a.tdr],['Submitted',a.submitted],['Wallet connected',a.wallet?'Yes':'No'],['Status',st],...(a.approved?[['Agent type',a.source==='INTERNAL'?'Internal':'External']]:[])],
+    };
+  }
+  names(){ return ['Sipho Ndlovu','Thandi Mokoena','Lerato Dlamini','Bongani Khumalo','Nomvula Sithole','Kagiso Molefe','Ayanda Ngcobo','Tshepo Mahlangu','Zanele Mthembu','Mandla Zulu','Precious Nkosi','Sibusiso Radebe','Naledi Modise','Thabo Maseko']; }
+  agentOrgs(){ if(this._orgs) return this._orgs; const r=this.seeded(11); const kinds=['COMPANY','SOLE_PROPRIETOR','INDIVIDUAL']; const srcs=['INTERNAL','EXTERNAL','APPLICATION'];
+    const trade=['Ndlovu Card Services','Mokoena Trading','Rank Runners','Dlamini Distribution','Khumalo Cards','Sithole Ventures','Molefe Mobile','Ngcobo Agencies','Mahlangu Traders','Mthembu Sales','Zulu Card Hub','Nkosi Field Services','Radebe Solutions','Maseko Commuter Co'];
+    this._orgs=trade.map((t,i)=>({ id:'org'+i, code:'AGT-'+(1001+i), trading:t, legal:t+' (Pty) Ltd', kind:kinds[i%3], src:srcs[i%3], kyc:i%5===3?'PENDING':'APPROVED', rate:(3+Math.floor(r()*5))+'.0%', status:i%6===5?'suspended':'active', bal:Math.round(2000+r()*48000), owner:this.names()[i] }));
+    return this._orgs;
+  }
+  locations(){ return ['Bree Street Rank','Noord Street Rank','Baragwanath Rank','Wanderers Rank','MTN Taxi Rank','Pretoria CBD Rank','Germiston Rank','Soweto Depot']; }
+  months(){ return ['Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul']; }
+  series(seed,base,var_){ const r=this.seeded(seed); return this.months().map((m,i)=>Math.round(base*(0.7+i*0.045)+r()*var_)); }
+
+  // ---------- charts ----------
+  gradBar(vals,labels,W,H,fmt){ const E=React.createElement; const padB=22,padL=44,plotW=W-padL-8,plotH=H-padB; const mx=Math.max(...vals)*1.1||1; const bw=plotW/vals.length; const barW=bw*0.62; const els=[];
+    [0.5,1].forEach((g,i)=>{const y=H-padB-g*plotH; els.push(E('line',{key:'g'+i,x1:padL,x2:W-8,y1:y,y2:y,stroke:'var(--border)',strokeDasharray:'3 5'})); els.push(E('text',{key:'t'+i,x:padL-6,y:y+4,textAnchor:'end',fontSize:10,fill:'var(--text-faint)',fontFamily:'Manrope'},fmt?fmt(mx*g):Math.round(mx*g)));});
+    vals.forEach((v,i)=>{ const h=(v/mx)*plotH; const x=padL+i*bw+(bw-barW)/2;
+      els.push(E('rect',{key:i,x,y:H-padB-h,width:barW,height:h,rx:4,fill:'url(#gb1)'}));
+      els.push(E('text',{key:'l'+i,x:x+barW/2,y:H-6,textAnchor:'middle',fontSize:9.5,fill:'var(--text-faint)',fontFamily:'Manrope'},labels[i]));});
+    return E('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none',style:{display:'block',width:'100%',height:H+'px'}},
+      E('defs',null,E('linearGradient',{id:'gb1',x1:'0',y1:'0',x2:'0',y2:'1'},E('stop',{offset:'0%',stopColor:'#4f8edb'}),E('stop',{offset:'100%',stopColor:'#00538A'}))),els);
+  }
+  areaLine(vals,labels,W,H,fmt){ const E=React.createElement; const padB=22,padL=44,plotW=W-padL-8,plotH=H-padB; const mx=Math.max(...vals)*1.1||1;
+    const pts=vals.map((v,i)=>[padL+i*(plotW/(vals.length-1)),H-padB-(v/mx)*plotH]);
+    const path='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+    const area=path+` L${(padL+plotW).toFixed(1)} ${H-padB} L${padL} ${H-padB} Z`; const els=[];
+    [0.5,1].forEach((g,i)=>{const y=H-padB-g*plotH; els.push(E('line',{key:'g'+i,x1:padL,x2:W-8,y1:y,y2:y,stroke:'var(--border)',strokeDasharray:'3 5'})); els.push(E('text',{key:'t'+i,x:padL-6,y:y+4,textAnchor:'end',fontSize:10,fill:'var(--text-faint)',fontFamily:'Manrope'},fmt?fmt(mx*g):Math.round(mx*g)));});
+    els.push(E('path',{key:'a',d:area,fill:'url(#ga1)'}),E('path',{key:'p',d:path,fill:'none',stroke:'#1b5497',strokeWidth:2.5,strokeLinejoin:'round'}));
+    labels.forEach((l,i)=>{ if(i%2===0) els.push(E('text',{key:'l'+i,x:pts[i][0],y:H-6,textAnchor:'middle',fontSize:9.5,fill:'var(--text-faint)',fontFamily:'Manrope'},l)); });
+    return E('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none',style:{display:'block',width:'100%',height:H+'px'}},
+      E('defs',null,E('linearGradient',{id:'ga1',x1:'0',y1:'0',x2:'0',y2:'1'},E('stop',{offset:'0%',stopColor:'#4f8edb',stopOpacity:.45}),E('stop',{offset:'100%',stopColor:'#4f8edb',stopOpacity:.03}))),els);
+  }
+
+  // ---------- module registry ----------
+  modules(){ if(this._mods) return this._mods;
+    const N=this.names(), L=this.locations(), O=()=>this.agentOrgs(); const M=(v)=>this.money(v); const r=this.seeded(23);
+    const dates=['20 Jul 2026','19 Jul 2026','18 Jul 2026','17 Jul 2026','16 Jul 2026','15 Jul 2026','14 Jul 2026','13 Jul 2026','12 Jul 2026','11 Jul 2026','10 Jul 2026','09 Jul 2026'];
+    const mk=(id,icon,title,sub,cta,headers,rowsFn,opt)=>({id,icon,title,sub,cta,headers,rowsFn,...(opt||{})});
+    this._mods={
+      agents: mk('agents','users','Agents','Approved onboarding applications listed as active agents',null,['FIRST NAME','SURNAME','MOBILE NUMBER','EMAIL ADDRESS','TYPE'],
+        ()=>this.agentApplications().filter(a=>a.approved).map(a=>({id:'ag'+a.id,name:a.first+' '+a.last,status:'active',canEdit:false,canDelete:false,cells:[this.T(a.first,{b:1}),this.T(a.last,{b:1}),this.T(a.mobile,{m:1}),this.T(a.email,{mut:1}),this.S(a.source)],
+          detail:[['First name',a.first],['Surname',a.last],['Mobile',a.mobile],['Email',a.email],['Type',a.source==='INTERNAL'?'Internal':'External'],['Wallet connected',a.wallet?'Yes':'No'],['Source application','APP-00'+(40+parseInt(a.id))]]})),
+        {kpisFn:()=>{const ag=this.agentApplications().filter(x=>x.approved);return [{label:'Total agents',value:ag.length},{label:'Internal',value:ag.filter(x=>x.source==='INTERNAL').length,col:'var(--primary)'},{label:'External',value:ag.filter(x=>x.source==='EXTERNAL').length},{label:'Wallets connected',value:ag.filter(x=>x.wallet).length,col:'var(--green)'}]}}),
+      applications: mk('applications','file','Applications','Agent onboarding applications received through the portal — select a name to view details',null,['FIRST NAME','SURNAME','MOBILE NUMBER','EMAIL ADDRESS','WALLET'],
+        ()=>this.agentApplications().map(a=>{const d=this.applicationDetail(a);const row={...d,canEdit:false,canDelete:false,cells:[]};row.cells=[this.L(a.first,this.openApplicationDetail(row),{b:1}),this.T(a.last,{b:1}),this.T(a.mobile,{m:1}),this.T(a.email,{mut:1}),this.W(a.wallet)];return row;}),
+        {statuses:['APPLICANT','APPROVED'],kpisFn:()=>{const apps=this.agentApplications();return [{label:'Total applications',value:apps.length},{label:'Approved',value:apps.filter(x=>x.approved).length,col:'var(--green)'},{label:'Pending',value:apps.filter(x=>!x.approved).length,col:'var(--amber)'},{label:'Wallets connected',value:apps.filter(x=>x.wallet).length,col:'var(--green)'}]}}),
+      documents: mk('documents','file','Documents','Contracts, compliance certificates and KYC documents','Upload Document',['DOCUMENT','TYPE','ORGANISATION','EXPIRY','UPLOADED BY','STATUS'],
+        ()=>['Agent Agreement — Ndlovu Card Services','CIPC Certificate — Mokoena Trading','Bank Confirmation — Rank Runners','FICA Pack — Dlamini Distribution','Tax Clearance — Khumalo Cards','Agent Agreement — Sithole Ventures','Proof of Address — Molefe Mobile','Company Resolution — Ngcobo Agencies','Training Certificate — Mahlangu Traders','Insurance Cover — Mthembu Sales'].map((d,i)=>({id:'doc'+i,name:d,status:i%7===6?'EXPIRED':'VALID',cells:[this.T(d,{b:1}),this.T(['CONTRACT','KYC','BANKING','COMPLIANCE'][i%4],{mut:1}),this.T(O()[i%14].trading),this.T(['31 Dec 2026','30 Jun 2027','15 Mar 2027','—'][i%4],{mut:1}),this.T(N[i%14],{mut:1}),this.B(i%7===6?'EXPIRED':'ACTIVE')],
+          detail:[['Document',d],['Type',['CONTRACT','KYC','BANKING','COMPLIANCE'][i%4]],['Organisation',O()[i%14].trading],['Uploaded by',N[i%14]],['Uploaded',dates[i]],['Expiry',['31 Dec 2026','30 Jun 2027','15 Mar 2027','—'][i%4]],['File','s3://fairpay-docs/'+(7200+i)+'.pdf']]})),
+        {form:[['Document name','',1],['Type',['CONTRACT','KYC','BANKING','COMPLIANCE']],['Organisation',O().map(o=>o.trading).slice(0,8)],['Expiry date','2027-06-30'],['File','choose file…',1]]}),
+      dailyrecon: mk('dailyrecon','receipt','Daily Recon','End-of-day cash reconciliation submitted by agents',null,['DATE','AGENT','LOCATION','TXNS','TXN VALUE','CASH RECEIVED','VARIANCE','STATUS'],
+        ()=>dates.map((d,i)=>{const tv=Math.round(3200+r()*9000); const cash=tv+(i%4===2?-150:i%5===4?90:0); const st=['PENDING','APPROVED','APPROVED','DECLINED'][i%4];return {id:'rec'+i,name:'Recon '+d+' — '+N[i%14],status:st,approvable:st==='PENDING',canEdit:false,cells:[this.T(d,{b:1}),this.T(N[i%14]),this.T(L[i%8],{mut:1}),this.T(18+i*3),this.T(M(tv),{b:1}),this.T(M(cash)),this.T(cash-tv===0?'R 0.00':M(cash-tv),{col:cash-tv===0?'var(--green)':'var(--red)',b:1}),this.B(st)],
+          detail:[['Date',d],['Agent',N[i%14]],['Location',L[i%8]],['Transactions',18+i*3],['Transaction value',M(tv)],['Cash received',M(cash)],['Variance',M(cash-tv)],['Starting balance',M(500)],['Ending balance',M(500+cash)],['Status',st]]}}),
+        {statuses:['PENDING','APPROVED','DECLINED'],kpisFn:()=>[{label:'Submissions this week',value:12},{label:'Pending review',value:3,col:'var(--amber)'},{label:'Total cash received',value:'R 94,310.00'},{label:'Net variance',value:'-R 60.00',col:'var(--red)'}]}),
+      locationsMod: mk('locationsMod','pin','Locations','Agent work locations — taxi ranks and depots','New Location',['LOCATION','CITY','PROVINCE','GPS','AGENTS','STATUS'],
+        ()=>L.map((l,i)=>({id:'loc'+i,name:l,status:'active',cells:[this.T(l,{b:1}),this.T(['Johannesburg','Johannesburg','Soweto','Johannesburg','Pretoria','Pretoria','Germiston','Soweto'][i]),this.T('Gauteng',{mut:1}),this.T((-26.2+i*0.02).toFixed(4)+', '+(28.04+i*0.01).toFixed(4),{m:1}),this.T(2+i%4,{b:1}),this.B('ACTIVE')],
+          detail:[['Location',l],['City',['Johannesburg','Johannesburg','Soweto','Johannesburg','Pretoria','Pretoria','Germiston','Soweto'][i]],['Province','Gauteng'],['GPS',(-26.2+i*0.02).toFixed(4)+', '+(28.04+i*0.01).toFixed(4)],['Allocated agents',String(2+i%4)],['Status','active']]})),
+        {roles:['EXECUTIVE'],form:[['Location name','',1],['City',''],['Province',['Gauteng','Western Cape','KwaZulu-Natal','Eastern Cape']],['GPS coordinates','-26.2041, 28.0473',1]]}),
+      devices: mk('devices','cpu','Devices','POS terminal inventory — assignment and health','Register Device',['SERIAL','MODEL','SIM','ASSIGNED AGENT','VEHICLE','STATUS'],
+        ()=>Array.from({length:12},(_,i)=>{const st=['AVAILABLE','ASSIGNED','ASSIGNED','FAULTY'][i%4];return {id:'dev'+i,name:'POS-'+(88100+i*7),status:st,cells:[this.T('POS-'+(88100+i*7),{m:1,b:1}),this.T(['Kozen P12','Kozen P10','Sunmi V2s'][i%3]),this.T('89 27'+(10+i)+' 44'+(200+i*3),{m:1,mut:1}),this.T(st==='ASSIGNED'?N[i%14]:'—',{mut:st!=='ASSIGNED'}),this.T(st==='ASSIGNED'?'ND '+(112+i)+'-'+(240+i)+' GP':'—',{m:st==='ASSIGNED',mut:st!=='ASSIGNED'}),this.B(st)],
+          detail:[['Serial','POS-'+(88100+i*7)],['Model',['Kozen P12','Kozen P10','Sunmi V2s'][i%3]],['SIM','89 27'+(10+i)+' 44'+(200+i*3)],['SAM','SAM-'+(5520+i)],['Assigned agent',st==='ASSIGNED'?N[i%14]:'—'],['Vehicle',st==='ASSIGNED'?'ND '+(112+i)+'-'+(240+i)+' GP':'—'],['Status',st]]}}),
+        {roles:['EXECUTIVE'],statuses:['AVAILABLE','ASSIGNED','FAULTY','RETIRED'],kpisFn:()=>[{label:'Total devices',value:12},{label:'Assigned',value:6,col:'var(--green)'},{label:'Available',value:3},{label:'Faulty',value:3,col:'var(--red)'}],
+         form:[['Serial number','POS-00000',1],['Model',['Kozen P12','Kozen P10','Sunmi V2s']],['SIM number',''],['SAM number',''],['Assign to agent',['Unassigned'].concat(N.slice(0,6))]]}),
+      fitment: mk('fitment','wrench','Fitment Jobs','Device installation, removal and replacement jobs','New Fitment Job',['JOB','TYPE','VEHICLE','DEVICE SERIAL','SCHEDULED','STATUS'],
+        ()=>Array.from({length:8},(_,i)=>{const st=['SCHEDULED','IN_PROGRESS','COMPLETED','COMPLETED'][i%4];return {id:'fit'+i,name:'FIT-'+(300+i),status:st,cells:[this.T('FIT-'+(300+i),{m:1,b:1}),this.T(['INSTALL','REMOVE','REPLACE'][i%3]),this.T('ND '+(112+i)+'-'+(240+i)+' GP',{m:1}),this.T('POS-'+(88100+i*7),{m:1,mut:1}),this.T(dates[i],{mut:1}),this.B(st)],
+          detail:[['Job','FIT-'+(300+i)],['Type',['INSTALL','REMOVE','REPLACE'][i%3]],['Vehicle','ND '+(112+i)+'-'+(240+i)+' GP'],['Device serial','POS-'+(88100+i*7)],['Scheduled',dates[i]],['Technician',N[(i+2)%14]],['Status',st]]}}),
+        {statuses:['SCHEDULED','IN_PROGRESS','COMPLETED'],form:[['Job type',['INSTALL','REMOVE','REPLACE']],['Vehicle registration',''],['Device serial','POS-'],['Scheduled date','2026-07-25'],['Notes','',1]]}),
+      stocktake: mk('stocktake','layers','Card Stock Take','Physical card counts captured by agents',null,['DATE','AGENT','LOCATION','COUNTED','EXPECTED','VARIANCE','STATUS'],
+        ()=>Array.from({length:8},(_,i)=>{const exp=40+i*6; const cnt=exp-(i%3===2?2:0); return {id:'st'+i,name:'Stock take '+dates[i],status:cnt===exp?'MATCHED':'VARIANCE',canEdit:false,canDelete:false,cells:[this.T(dates[i],{b:1}),this.T(N[i%14]),this.T(L[i%8],{mut:1}),this.T(cnt,{b:1}),this.T(exp),this.T(cnt-exp,{col:cnt===exp?'var(--green)':'var(--red)',b:1}),cnt===exp?this.B('APPROVED'):this.B('PENDING')],
+          detail:[['Date',dates[i]],['Agent',N[i%14]],['Location',L[i%8]],['Cards counted',cnt],['Expected',exp],['Variance',cnt-exp],['Status',cnt===exp?'Matched':'Variance flagged']]}})),
+      cards: mk('cards','card','Transport Cards','Card inventory — assignment, sales and balances','Upload Card Stock',['PAN','STATUS','CUSTOMER','ASSIGNED AGENT','SOLD','BALANCE'],
+        ()=>Array.from({length:14},(_,i)=>{const st=['AVAILABLE','ASSIGNED','SOLD','SOLD'][i%4]; const pan='5301 22'+(10+i)+' •••• '+(4100+i*13);return {id:'card'+i,name:pan,status:st,cells:[this.T(pan,{m:1,b:1}),this.B(st),this.T(st==='SOLD'?N[i%14]:'—',{mut:st!=='SOLD'}),this.T(st==='AVAILABLE'?'—':O()[i%14].trading,{mut:st==='AVAILABLE'}),this.T(st==='SOLD'?dates[i%12]:'—',{mut:1}),this.T(st==='SOLD'?M(Math.round(20+r()*300)):'—',{b:st==='SOLD',mut:st!=='SOLD'})],
+          detail:[['PAN',pan],['PIN','••••'],['Status',st],['Customer',st==='SOLD'?N[i%14]:'—'],['Assigned agent',st==='AVAILABLE'?'—':O()[i%14].trading],['Sold at',st==='SOLD'?dates[i%12]:'—'],['Live balance',st==='SOLD'?M(Math.round(20+r()*300)):'—'],['Upload batch','BATCH-2026-0'+(3+i%4)]]}}),
+        {statuses:['AVAILABLE','ASSIGNED','SOLD'],kpisFn:()=>[{label:'Total cards',value:'2,480'},{label:'Available',value:'812'},{label:'Assigned to agents',value:'640',col:'var(--amber)'},{label:'Sold',value:'1,028',col:'var(--green)'}],
+         form:[['Upload file','cards_batch.csv',1],['Batch reference','BATCH-2026-07'],['Assign to agent',['Hold in HQ stock'].concat(O().map(o=>o.trading).slice(0,6))]]}),
+      cardtxns: mk('cardtxns','banknote','Card Transactions','Sales and top-ups synced from the FairPay Dash API','Upload Export',['DATE','PAN','TYPE','AGENT CODE','AMOUNT','FACS ID','BATCH'],
+        ()=>Array.from({length:14},(_,i)=>({id:'ct'+i,name:'Txn FACS-'+(70200+i*11),status:'ok',canEdit:false,canDelete:false,cells:[this.T(dates[i%12],{b:1}),this.T('5301 22'+(10+i)+' ••••',{m:1}),this.B(i%3===0?'cardSale':'cash'),this.T('FPD-'+(4400+i%14),{m:1,mut:1}),this.T(M(i%3===0?55:Math.round(20+r()*180)),{b:1}),this.T('FACS-'+(70200+i*11),{m:1,mut:1}),this.T('TB-0'+(4+i%3),{mut:1})],
+          detail:[['Date',dates[i%12]],['PAN','5301 22'+(10+i)+' ••••'],['Type',i%3===0?'cardSale':'cash (top-up)'],['Agent user code','FPD-'+(4400+i%14)],['Amount',M(i%3===0?55:Math.round(20+r()*180))],['FACS transaction ID','FACS-'+(70200+i*11)],['Upload batch','TB-0'+(4+i%3)]]})),
+        {kpisFn:()=>[{label:'Transactions (30d)',value:'18,204'},{label:'Card sales value',value:'R 56,540.00'},{label:'Top-up value',value:'R 1.24M',col:'var(--green)'},{label:'Last sync','value':'09:42 today'}]}),
+      customers: mk('customers','user','Customers','Registered cardholders and commuters','New Customer',['CUSTOMER','MOBILE','ID NUMBER','CARDS','WHATSAPP','REGISTERED'],
+        ()=>N.map((n,i)=>({id:'cus'+i,name:n,status:'active',cells:[this.T(n,{b:1}),this.T('08'+(2+i%3)+' '+(210+i)+' '+(4100+i*7),{m:1}),this.T((86+i%10)+'0'+(11+i)+' '+(5100+i*3)+' 08'+i%9,{m:1,mut:1}),this.T(1+i%3,{b:1}),this.B(i%3===0?'OPTED IN':'NO CONSENT'),this.T(dates[i%12],{mut:1})],
+          detail:[['Name',n],['Mobile','08'+(2+i%3)+' '+(210+i)+' '+(4100+i*7)],['ID number',(86+i%10)+'0'+(11+i)+' '+(5100+i*3)+' 08'+i%9],['Linked cards',String(1+i%3)],['WhatsApp consent',i%3===0?'Yes':'No'],['Registered',dates[i%12]],['Registered by',O()[i%14].trading]]})),
+        {kpisFn:()=>[{label:'Total customers',value:'12,418'},{label:'New this month',value:'486',col:'var(--green)'},{label:'WhatsApp opt-in',value:'64%'},{label:'Duplicates flagged',value:'12',col:'var(--amber)'}],
+         form:[['First name',''],['Surname',''],['Mobile','082 000 0000'],['ID number',''],['WhatsApp consent',['Yes','No']]]}),
+      refunds: mk('refunds','banknote','Refunds','Customer refund requests and approvals','New Refund Request',['CUSTOMER','CARD (LAST 4)','AMOUNT','REASON','REQUESTED BY','STATUS'],
+        ()=>Array.from({length:8},(_,i)=>{const st=['PENDING','APPROVED','REJECTED','PENDING'][i%4];return {id:'ref'+i,name:'Refund — '+N[i%14],status:st,approvable:st==='PENDING',cells:[this.T(N[i%14],{b:1}),this.T('•••• '+(4100+i*13),{m:1}),this.T(M(Math.round(40+r()*260)),{b:1}),this.T(['Double charge','Card faulty','Duplicate top-up','Wrong amount'][i%4],{mut:1}),this.T(N[(i+5)%14],{mut:1}),this.B(st)],
+          detail:[['Customer',N[i%14]],['Card','•••• '+(4100+i*13)],['Amount',M(Math.round(40+r()*260))],['Reason',['Double charge','Card faulty','Duplicate top-up','Wrong amount'][i%4]],['Requested by',N[(i+5)%14]],['Requested',dates[i]],['Status',st]]}}),
+        {statuses:['PENDING','APPROVED','REJECTED'],kpisFn:()=>[{label:'Pending requests',value:4,col:'var(--amber)'},{label:'Pending value',value:'R 612.00'},{label:'Approved (30d)',value:'R 1,240.00',col:'var(--green)'},{label:'Rejection rate',value:'18%'}],
+         form:[['Customer name',''],['Card PAN last 4','',0,1],['Refund amount','R 0.00'],['Reason','',1]]}),
+      surveys: mk('surveys','route','Route Surveys','GPS-tracked field route assessments by TDRs','New Assignment',['ROUTE','TEMPLATE','ASSIGNED TDR','PRIORITY','DUE','STATUS'],
+        ()=>['Bree St → Soweto','Noord → Alexandra','Bara → Lenasia','Wanderers → Midrand','PTA CBD → Mamelodi','Germiston → Katlehong','MTN Rank → Diepsloot','Soweto → JHB CBD'].map((rt,i)=>{const st=['PENDING','IN_PROGRESS','COMPLETED'][i%3];return {id:'sur'+i,name:rt,status:st,cells:[this.T(rt,{b:1}),this.T('Route Assessment v2',{mut:1}),this.T(N[(i+3)%14]),this.B(['LOW','MEDIUM','HIGH','URGENT'][i%4]),this.T(['25 Jul','28 Jul','31 Jul','04 Aug'][i%4]+' 2026',{mut:1}),this.B(st)],
+          detail:[['Route',rt],['Template','Route Assessment v2'],['Assigned TDR',N[(i+3)%14]],['Assigned by','Nandi Buthelezi'],['Priority',['LOW','MEDIUM','HIGH','URGENT'][i%4]],['Due',['25 Jul','28 Jul','31 Jul','04 Aug'][i%4]+' 2026'],['Questions','14 (text, GPS, photo)'],['Status',st]]}}),
+        {roles:['EXECUTIVE','TDR'],statuses:['PENDING','IN_PROGRESS','COMPLETED'],form:[['Route name','',1],['Template',['Route Assessment v2','Rank Infrastructure v1']],['Assign to TDR',N.slice(0,6)],['Priority',['LOW','MEDIUM','HIGH','URGENT']],['Due date','2026-08-01'],['WhatsApp share number','+27 82 000 0000']]}),
+      pos: mk('pos','receipt','POS Transactions','Point-of-sale transactions captured by agents','New Transaction',['DATE','CUSTOMER','PRODUCT','LOCATION','AGENT','AMOUNT'],
+        ()=>Array.from({length:12},(_,i)=>({id:'pos'+i,name:'POS-'+(9900+i),status:'ok',canEdit:false,canDelete:false,cells:[this.T(dates[i],{b:1}),this.T(N[i%14]),this.B(['CARD_SALE','WALLET_TOP_UP','TRANSPORT_CARD_TOP_UP'][i%3]),this.T(L[i%8],{mut:1}),this.T(N[(i+6)%14],{mut:1}),this.T(M(i%3===0?55:Math.round(20+r()*200)),{b:1})],
+          detail:[['Reference','POS-'+(9900+i)],['Date',dates[i]],['Customer',N[i%14]],['Customer mobile','08'+(2+i%3)+' '+(210+i)+' '+(4100+i*7)],['Product',['CARD_SALE','WALLET_TOP_UP','TRANSPORT_CARD_TOP_UP'][i%3].replace(/_/g,' ')],['Location',L[i%8]],['Agent',N[(i+6)%14]],['Amount',M(i%3===0?55:Math.round(20+r()*200))],['WhatsApp consent',i%2===0?'Yes':'No']]})),
+        {form:[['Customer name',''],['Customer mobile','082 000 0000'],['Product',['Card Sale — R 55','Wallet Top-up','Transport Card Top-up']],['Amount','R 0.00'],['Location',L],['WhatsApp consent',['Yes','No']]]}),
+      products: mk('products','box','Products','Products agents can sell — pricing and commission','New Product',['PRODUCT','SKU','CATEGORY','BASE PRICE','COMMISSION','STATUS'],
+        ()=>[['Transport Card','TC-STD','Cards',55,'PERCENTAGE · 5%'],['Card Top-up','TU-STD','Top-ups',0,'PERCENTAGE · 2%'],['Wallet Top-up','WT-STD','Top-ups',0,'FIXED · R 2.00'],['Card Replacement','TC-REP','Cards',30,'FIXED · R 5.00'],['Lanyard & Sleeve','AC-LAN','Accessories',25,'PERCENTAGE · 10%'],['Commuter Starter Pack','PK-STR','Bundles',80,'PERCENTAGE · 6%'],['Bulk Card Pack (10)','TC-B10','Cards',500,'PERCENTAGE · 4%'],['SMS Notification Add-on','SV-SMS','Services',5,'FIXED · R 0.50']].map((p,i)=>({id:'prd'+i,name:p[0],status:i===7?'inactive':'active',cells:[this.T(p[0],{b:1}),this.T(p[1],{m:1,mut:1}),this.T(p[2]),this.T(p[3]?M(p[3]):'Variable',{b:!!p[3]}),this.T(p[4],{mut:1}),this.B(i===7?'INACTIVE':'ACTIVE')],
+          detail:[['Product',p[0]],['SKU',p[1]],['Category',p[2]],['Base price',p[3]?M(p[3]):'Variable'],['Min / max','—'],['Commission',p[4]],['Status',i===7?'inactive':'active']]})),
+        {roles:['EXECUTIVE'],form:[['Product name','',1],['SKU',''],['Category',['Cards','Top-ups','Accessories','Bundles','Services']],['Base price','R 0.00'],['Commission type',['PERCENTAGE','FIXED']],['Commission rate','']]}),
+      catalogue: mk('catalogue','tag','Supplier Catalogue','Cross-portal shared supplier catalogue (read-only)',null,['ITEM','SUPPLIER','CATEGORY','UNIT PRICE','LEAD TIME','AVAILABILITY'],
+        ()=>[['Kozen P12 POS Terminal','TechPay SA','Hardware',2850,'2 weeks'],['Card Blanks (500)','CardWorks','Consumables',4200,'1 week'],['Thermal Paper Rolls (50)','PrintSupply','Consumables',380,'3 days'],['Agent Branded Bib','BrandIt','Apparel',120,'2 weeks'],['Cash Float Bag','SecurePack','Equipment',85,'1 week'],['Signage Board A1','BrandIt','Marketing',450,'2 weeks'],['SIM Cards (100)','MTN Business','Connectivity',900,'1 week'],['Rank Gazebo 3x3','OutdoorPro','Equipment',1650,'3 weeks']].map((c,i)=>({id:'cat'+i,name:c[0],status:'ok',canEdit:false,canDelete:false,cells:[this.T(c[0],{b:1}),this.T(c[1]),this.T(c[2],{mut:1}),this.T(M(c[3]),{b:1}),this.T(c[4],{mut:1}),this.B(i%5===4?'LOW STOCK':'IN STOCK')],
+          detail:[['Item',c[0]],['Supplier',c[1]],['Category',c[2]],['Unit price',M(c[3])],['Lead time',c[4]],['Availability',i%5===4?'Low stock':'In stock']]})),
+        {}),
+      quotes: mk('quotes','quote','Quote Requests','Supplier quote requests (feature-flagged)','New Quote Request',['REFERENCE','SUPPLIER','ITEMS','EST. TOTAL','REQUESTED','STATUS'],
+        ()=>Array.from({length:6},(_,i)=>{const st=['PENDING','SENT','APPROVED'][i%3];return {id:'qr'+i,name:'QR-2026-0'+(11+i),status:st,cells:[this.T('QR-2026-0'+(11+i),{m:1,b:1}),this.T(['TechPay SA','CardWorks','PrintSupply','BrandIt','MTN Business','OutdoorPro'][i]),this.T(1+i%4),this.T(M(Math.round(800+r()*8000)),{b:1}),this.T(dates[i],{mut:1}),this.B(st)],
+          detail:[['Reference','QR-2026-0'+(11+i)],['Supplier',['TechPay SA','CardWorks','PrintSupply','BrandIt','MTN Business','OutdoorPro'][i]],['Line items',String(1+i%4)],['Estimated total',M(Math.round(800+r()*8000))],['Requested by',N[i%14]],['Requested',dates[i]],['Status',st]]}}),
+        {form:[['Supplier',['TechPay SA','CardWorks','PrintSupply','BrandIt']],['Items needed','',1],['Quantity',''],['Needed by','2026-08-15'],['Notes','',1]]}),
+      budgets: mk('budgets','brief','Budget Requests','Internal budget request workflow (feature-flagged)','New Budget Request',['REFERENCE','REQUESTED BY','PURPOSE','AMOUNT','SUBMITTED','STATUS'],
+        ()=>Array.from({length:6},(_,i)=>{const st=['PENDING','APPROVED','REJECTED'][i%3];return {id:'br'+i,name:'BR-2026-0'+(21+i),status:st,approvable:st==='PENDING',cells:[this.T('BR-2026-0'+(21+i),{m:1,b:1}),this.T(N[i%14]),this.T(['Rank activation campaign','New agent starter kits','POS device replacements','Field transport allowance','Training workshop','Marketing collateral'][i],{mut:1}),this.T(M(Math.round(2000+r()*30000)),{b:1}),this.T(dates[i],{mut:1}),this.B(st)],
+          detail:[['Reference','BR-2026-0'+(21+i)],['Requested by',N[i%14]],['Purpose',['Rank activation campaign','New agent starter kits','POS device replacements','Field transport allowance','Training workshop','Marketing collateral'][i]],['Amount',M(Math.round(2000+r()*30000))],['Cost centre','DIST-OPS'],['Submitted',dates[i]],['Status',st]]}}),
+        {form:[['Purpose','',1],['Amount','R 0.00'],['Cost centre',['DIST-OPS','DIST-MKT','DIST-CAP']],['Motivation','',1]]}),
+      deposits: mk('deposits','wallet','Wallet Deposits','Deposit slips submitted by agents to fund wallets','Submit Deposit',['AGENT','AMOUNT','BANK REFERENCE','DEPOSIT DATE','SLIP','STATUS'],
+        ()=>Array.from({length:10},(_,i)=>{const st=['pending','approved','approved','rejected'][i%4];return {id:'dep'+i,name:'Deposit — '+O()[i%14].trading,status:st,approvable:st==='pending',cells:[this.T(O()[i%14].trading,{b:1}),this.T(M(Math.round(1000+r()*9000)),{b:1}),this.T('FNB'+(662000+i*37),{m:1}),this.T(dates[i],{mut:1}),this.T('slip_'+(2210+i)+'.jpg',{m:1,mut:1}),this.B(st)],
+          detail:[['Agent org',O()[i%14].trading],['Submitted by',N[i%14]],['Amount',M(Math.round(1000+r()*9000))],['Bank reference','FNB'+(662000+i*37)],['Deposit date',dates[i]],['Slip','slip_'+(2210+i)+'.jpg'],['Status',st]]}}),
+        {statuses:['pending','approved','rejected'],kpisFn:()=>[{label:'Pending slips',value:3,col:'var(--amber)'},{label:'Pending value',value:'R 14,820.00'},{label:'Approved (30d)',value:'R 86,400.00',col:'var(--green)'},{label:'Avg turnaround',value:'6.2 hrs'}],
+         form:[['Agent org',O().map(o=>o.trading).slice(0,8)],['Amount','R 0.00'],['Bank reference',''],['Deposit date','2026-07-20'],['Deposit slip photo','choose file…',1]]}),
+      commissions: mk('commissions','percent','Commissions','Commission earned per agent — rates and payouts',null,['AGENT','RATE','SALES (MTD)','EARNED (MTD)','EARNED (YTD)','STATUS'],
+        ()=>O().slice(0,10).map((o,i)=>({id:'com'+i,name:o.trading,status:'ok',canDelete:false,cells:[this.T(o.trading,{b:1}),this.T(o.rate,{b:1}),this.T(48+i*11),this.T(M(Math.round(300+r()*1800)),{b:1}),this.T(M(Math.round(4000+r()*22000))),this.B(i%4===3?'PENDING':'PAID')],
+          detail:[['Agent',o.trading],['Commission rate',o.rate],['Card sales MTD',String(48+i*11)],['Earned MTD',M(Math.round(300+r()*1800))],['Earned YTD',M(Math.round(4000+r()*22000))],['Payment status',i%4===3?'Pending':'Paid'],['Rate override','—']]})),
+        {roles:['EXECUTIVE'],kpisFn:()=>[{label:'Commission MTD',value:'R 12,640.00'},{label:'Commission YTD',value:'R 148,900.00'},{label:'Top earner',value:'Rank Runners'},{label:'Avg rate',value:'4.2%'}]}),
+      team: mk('team','users','Team','Distribution staff — roles and access levels','Add Team Member',['NAME','EMAIL','ROLE','ACCESS LEVEL','LAST LOGIN','STATUS'],
+        ()=>[['Nandi Buthelezi','EXECUTIVE','EXECUTIVE'],['James van Wyk','MANAGER','EXECUTIVE'],['Thandi Mokoena','TDR','TDR'],['Kagiso Molefe','TDR','TDR'],['Sipho Ndlovu','AGENT','AGENT'],['Zanele Mthembu','AGENT','AGENT'],['Lerato Dlamini','TDR','TDR'],['Mandla Zulu','AGENT','AGENT']].map((t,i)=>({id:'tm'+i,name:t[0],status:i===7?'INACTIVE':'ACTIVE',cells:[this.T(t[0],{b:1}),this.T(t[0].split(' ')[0].toLowerCase()+'@santaco.co.za',{mut:1}),this.T(t[1]),this.B(t[2]),this.T(['Today 08:'+(10+i),'Yesterday','3 days ago','Last week'][i%4],{mut:1}),this.B(i===7?'INACTIVE':'ACTIVE')],
+          detail:[['Name',t[0]],['Email',t[0].split(' ')[0].toLowerCase()+'@santaco.co.za'],['Mobile','+27 8'+(2+i%3)+' '+(310+i)+' '+(5100+i*9)],['Role',t[1]],['Access level',t[2]],['Manager',i>1?'James van Wyk':'—'],['Last login',['Today','Yesterday','3 days ago','Last week'][i%4]],['Status',i===7?'INACTIVE':'ACTIVE']]})),
+        {roles:['EXECUTIVE','TDR'],form:[['Name',''],['Surname',''],['Email','',1],['Mobile','+27 82 000 0000'],['Role',['EXECUTIVE','MANAGER','TDR','AGENT']],['Access level',['EXECUTIVE','TDR','AGENT']],['Temporary password','',1]]}),
+      tasksMod: mk('tasksMod','tasks','Tasks','Field tasks assigned to TDRs and agents','New Task',['TASK','ASSIGNEE','PRIORITY','DUE','CREATED BY','STATUS'],
+        ()=>['Visit Bree Street Rank agents','Collect deposit slips — Noord','Verify stock take variance','Onboard new applicant (APP-0044)','Replace faulty POS-88121','Route survey follow-up','Chase KYC docs — Sithole Ventures','Rank stakeholder meeting','Deliver card stock to Bara','Train agent on top-up flow'].map((t,i)=>{const st=['PENDING','IN_PROGRESS','COMPLETED'][i%3];return {id:'tsk'+i,name:t,status:st,cells:[this.T(t,{b:1}),this.T(N[(i+3)%14]),this.B(['LOW','MEDIUM','HIGH','URGENT'][i%4]),this.T(['22 Jul','24 Jul','26 Jul','29 Jul'][i%4]+' 2026',{mut:1}),this.T('Nandi Buthelezi',{mut:1}),this.B(st)],
+          detail:[['Task',t],['Assignee',N[(i+3)%14]],['Priority',['LOW','MEDIUM','HIGH','URGENT'][i%4]],['Due',['22 Jul','24 Jul','26 Jul','29 Jul'][i%4]+' 2026'],['Created by','Nandi Buthelezi'],['Status',st]]}}),
+        {statuses:['PENDING','IN_PROGRESS','COMPLETED'],form:[['Task title','',1],['Description','',1],['Assignee',N.slice(0,8)],['Priority',['LOW','MEDIUM','HIGH','URGENT']],['Due date','2026-07-25']]}),
+      sms: mk('sms','msg','SMS History','Bulk SMS campaigns via Twilio','New Campaign',['CAMPAIGN','AUDIENCE','RECIPIENTS','DELIVERED','FAILED','SENT','STATUS'],
+        ()=>[['July top-up promo','All customers',12418,12240,52],['Card expiry notice','Cards inactive 90d',1840,1801,11],['New rank opening — Midrand','Gauteng customers',8204,8090,38],['Load-shedding service notice','All customers',12395,12180,66],['Winter promo — R5 off','WhatsApp opt-ins',7942,7855,20],['KYC document reminder','Pending applicants',36,36,0]].map((c,i)=>({id:'sms'+i,name:c[0],status:'COMPLETED',canEdit:false,cells:[this.T(c[0],{b:1}),this.T(c[1],{mut:1}),this.T(c[2].toLocaleString('en-US')),this.T(c[3].toLocaleString('en-US'),{col:'var(--green)',b:1}),this.T(c[4],{col:c[4]>30?'var(--red)':'var(--text)'}),this.T(dates[i],{mut:1}),this.B(i===0?'IN_PROGRESS':'COMPLETED')],
+          detail:[['Campaign',c[0]],['Audience',c[1]],['Recipients',c[2].toLocaleString('en-US')],['Sent',(c[3]+c[4]).toLocaleString('en-US')],['Delivered',c[3].toLocaleString('en-US')],['Failed',String(c[4])],['Sent on',dates[i]],['Message','"FairPay: '+c[0]+' — dial *120*4321# or visit your nearest rank agent."']]})),
+        {roles:['EXECUTIVE'],form:[['Campaign name','',1],['Audience',['All customers','WhatsApp opt-ins','Gauteng customers','Pending applicants']],['Message template','',1]]}),
+      queries: mk('queries','headset','Customer Queries','Support tickets from cardholders','Log Query',['REFERENCE','CUSTOMER','TYPE','PRIORITY','LOGGED','STATUS'],
+        ()=>Array.from({length:10},(_,i)=>{const st=['OPEN','IN_PROGRESS','RESOLVED','CLOSED'][i%4];return {id:'q'+i,name:'CQ-'+(5100+i),status:st,cells:[this.T('CQ-'+(5100+i),{m:1,b:1}),this.T(N[i%14],{b:1}),this.B(['CARD_ISSUE','PAYMENT','GENERAL','COMPLAINT','TECHNICAL'][i%5]),this.B(['LOW','MEDIUM','HIGH','URGENT'][i%4]),this.T(dates[i],{mut:1}),this.B(st)],
+          detail:[['Reference','CQ-'+(5100+i)],['Customer',N[i%14]],['Type',['CARD_ISSUE','PAYMENT','GENERAL','COMPLAINT','TECHNICAL'][i%5]],['Priority',['LOW','MEDIUM','HIGH','URGENT'][i%4]],['Subject',['Card not tapping','Top-up not reflecting','Balance enquiry','Agent conduct','App login issue'][i%5]],['Logged',dates[i]],['Logged by',N[(i+5)%14]],['Status',st]]}}),
+        {statuses:['OPEN','IN_PROGRESS','RESOLVED','CLOSED'],form:[['Customer name',''],['Customer mobile','082 000 0000'],['Query type',['GENERAL','COMPLAINT','CARD_ISSUE','PAYMENT','TECHNICAL','OTHER']],['Priority',['LOW','MEDIUM','HIGH','URGENT']],['Subject','',1],['Description','',1]]}),
+      audit: mk('audit','shield','Audit Log','Immutable write audit trail',null,['TIMESTAMP','ACTOR','ACTION','ENTITY','DESCRIPTION','IP'],
+        ()=>Array.from({length:14},(_,i)=>({id:'au'+i,name:'log'+i,status:'ok',canEdit:false,canDelete:false,cells:[this.T(dates[i%12]+' '+(8+i%9)+':'+(10+i*3%50)+'',{m:1,mut:1}),this.T(['Nandi Buthelezi','James van Wyk','Thandi Mokoena'][i%3],{b:1}),this.B(['CREATE','UPDATE','DELETE'][i%3]),this.T(['agent_application','distribution_wallet_deposit','distribution_task','distribution_device'][i%4],{m:1,mut:1}),this.T(['Approved application APP-0043','Approved deposit R 4,200','Created task: rank visit','Registered device POS-88142'][i%4]),this.T('105.22.'+(40+i)+'.'+(100+i*3),{m:1,mut:1})],
+          detail:[['Timestamp',dates[i%12]],['Actor',['Nandi Buthelezi','James van Wyk','Thandi Mokoena'][i%3]],['Action',['CREATE','UPDATE','DELETE'][i%3]],['Entity type',['agent_application','distribution_wallet_deposit','distribution_task','distribution_device'][i%4]],['Description',['Approved application APP-0043','Approved deposit of R 4,200','Created task: rank visit','Registered device POS-88142'][i%4]],['IP address','105.22.'+(40+i)+'.'+(100+i*3)]]})),
+        {roles:['EXECUTIVE']}),
+    };
+    return this._mods;
+  }
+
+  NAV(){ const M=this.modules(); return [
+    {label:'FIELD OPS',items:[
+      ['dashboard','home','Dashboard',null],['agents','users','Agents',['EXECUTIVE']],['applications','file','Applications',['EXECUTIVE','TDR']],['documents','file','Documents',null],['dailyrecon','receipt','Daily Recon',null],['locationsMod','pin','Locations',['EXECUTIVE']],['devices','cpu','Devices',['EXECUTIVE']],['fitment','wrench','Fitment Jobs',['EXECUTIVE','TDR']],['stocktake','layers','Card Stock Take',null],['cards','card','Transport Cards',['EXECUTIVE','TDR']],['cardtxns','banknote','Card Transactions',['EXECUTIVE','TDR']],['pos','receipt','POS Transactions',null],['customers','user','Customers',null],['lookup','search','Card Lookup',null],['refunds','banknote','Refunds',null],['surveys','route','Route Surveys',['EXECUTIVE','TDR']]]},
+    {label:'ANALYTICS',items:[['analytics','report','Analytics',['EXECUTIVE','TDR']]]},
+    {label:'COMMERCE',items:[
+      ['products','box','Products',['EXECUTIVE']],['catalogue','tag','Supplier Catalogue',['EXECUTIVE','TDR']],['quotes','quote','Quote Requests',['EXECUTIVE']],['budgets','brief','Budget Requests',['EXECUTIVE','TDR']],['wallet','wallet','Wallet',['EXECUTIVE','TDR']],['deposits','wallet','Wallet Deposits',null],['commissions','percent','Commissions',['EXECUTIVE']],['team','users','Team',['EXECUTIVE','TDR']],['tasksMod','tasks','Tasks',null],['sms','msg','SMS History',['EXECUTIVE']],['queries','headset','Customer Queries',null],['audit','shield','Audit Log',['EXECUTIVE']],['reports','report','Reports',['EXECUTIVE']]]},
+    {label:'ADMIN',items:[['profile','user','Profile',null]]},
+    {label:'HELP',items:[['help','help','Help Centre',null]]}];
+  }
+
+  // ---------- actions ----------
+  setLoginEmail=(e)=>this.setState({loginEmail:e.target.value});
+  setLoginPass=(e)=>this.setState({loginPass:e.target.value});
+  doLogin=()=>this.setState({auth:true});
+  demoLogin=()=>this.setState({loginEmail:'admin@santaco.co.za',loginPass:'Admin123!',auth:true,role:'EXECUTIVE'});
+  doLogout=()=>this.setState({auth:false,loginPass:''});
+  toggleTheme=()=>{ const t=this.state.theme==='light'?'dark':'light'; document.documentElement.setAttribute('data-theme',t); this.setState({theme:t}); };
+  nav=(v)=>()=>this.setState({view:v,searchQ:'',statusFilter:'all',page:1,detail:null,form:null,del:null,applicationDetail:null});
+  setRole=(r)=>()=>{ const allowed=this.viewAllowed(this.state.view,r); this.setState({role:r,view:allowed?this.state.view:'dashboard',applicationDetail:null}); };
+  viewAllowed(v,role){ for(const sec of this.NAV()){ for(const it of sec.items){ if(it[0]===v) return !it[3]||it[3].includes(role); } } return true; }
+  setSearch=(e)=>this.setState({searchQ:e.target.value,page:1});
+  setStatusFilter=(e)=>this.setState({statusFilter:e.target.value,page:1});
+  setLookupQ=(e)=>this.setState({lookupQ:e.target.value});
+  prevPage=()=>this.setState(s=>({page:Math.max(1,s.page-1)}));
+  nextPage=()=>this.setState(s=>({page:s.page+1}));
+  stopProp=(e)=>e.stopPropagation();
+  closeDialogs=()=>this.setState({detail:null,form:null,del:null});
+  toast(m){ this.setState({toast:m}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:''}),2600); }
+  toastSaved=()=>this.toast('Changes saved');
+  toastPass=()=>this.toast('Password updated');
+  genReport=()=>this.toast('Report generation started — polling status');
+  openCreate=()=>this.setState({form:{mode:'create'}});
+  openEdit=(row)=>()=>this.setState({form:{mode:'edit',row}});
+  openView=(row)=>()=>this.setState({detail:row});
+  openApplicationDetail=(row)=>()=>this.setState({applicationDetail:row,detail:null});
+  closeApplicationDetail=()=>this.setState({applicationDetail:null});
+  openDelete=(row)=>()=>this.setState({del:row});
+  confirmDelete=()=>{ const d=this.state.del; if(d){ this.deleted[this.state.view]=this.deleted[this.state.view]||{}; this.deleted[this.state.view][d.id]=true; } this.setState({del:null}); this.toast('Deleted'); };
+  submitForm=()=>{ const m=this.state.form&&this.state.form.mode; this.setState({form:null}); this.toast(m==='edit'?'Changes saved':'Created successfully'); };
+  doApprove=()=>{ const d=this.state.detail; if(d){ this.overrides[d.id]='APPROVED'; } this.setState({detail:null}); this.toast('Approved'); };
+  doReject=()=>{ const d=this.state.detail; if(d){ this.overrides[d.id]='REJECTED'; } this.setState({detail:null}); this.toast('Rejected'); };
+  doApproveApp=()=>{ const d=this.state.applicationDetail; if(d){ this.overrides[d.id]='APPROVED'; } this.setState({applicationDetail:null}); this.toast('Application approved'); };
+  doRejectApp=()=>{ const d=this.state.applicationDetail; if(d){ this.overrides[d.id]='REJECTED'; } this.setState({applicationDetail:null}); this.toast('Application rejected'); };
+  addFunds=(name)=>()=>this.toast('Funds added to '+name);
+  toggleHelp=(i)=>()=>this.setState(s=>({helpOpen:s.helpOpen===i?null:i}));
+  deleted={}; overrides={};
+
+  // ---------- render ----------
+  renderVals(){
+    const S=this.state, out={}; const E=React.createElement;
+    const ic=(n,w)=>this.icon(n,w);
+    ['search','plus','eye','pencil','trash','x','alert','chevL','chevR','chevD','bell','logout','card','download'].forEach(n=>{ out['icon'+n[0].toUpperCase()+n.slice(1)]=ic(n); });
+    out.iconCheckW=ic('check'); out.iconCheckG=ic('check'); out.iconHomeW=ic('home'); out.iconReport=ic('report'); out.iconReportW=ic('report');
+    out.showLogin=!S.auth; out.showApp=S.auth;
+    out.loginEmail=S.loginEmail; out.loginPass=S.loginPass;
+    out.setLoginEmail=this.setLoginEmail; out.setLoginPass=this.setLoginPass; out.doLogin=this.doLogin; out.demoLogin=this.demoLogin;
+    if(!S.auth) return out;
+
+    const role=S.role; const isExec=role==='EXECUTIVE'; out.isExec=isExec;
+    out.toggleTheme=this.toggleTheme; out.doLogout=this.doLogout;
+    out.themeIcon=ic(S.theme==='light'?'moon':'sun'); out.themeLabel=S.theme==='light'?'Dark mode':'Light mode';
+    out.rolePills=['EXECUTIVE','TDR','AGENT'].map(r=>({label:r,onClick:this.setRole(r),bg:r===role?'var(--surface)':'transparent',color:r===role?'var(--primary)':'var(--text-muted)',shadow:r===role?'var(--shadow)':'none'}));
+    const identities={EXECUTIVE:['Nandi Buthelezi','Head of Distribution'],TDR:['Thandi Mokoena','Territory Dev Rep'],AGENT:['Sipho Ndlovu','Field Agent — Bree St Rank']};
+    out.userName=identities[role][0]; out.roleLabel=identities[role][1];
+    out.userInitials=identities[role][0].split(' ').map(w=>w[0]).join('');
+
+    // nav
+    const M=this.modules(); const view=S.view;
+    out.navSections=this.NAV().map(sec=>({label:sec.label,items:sec.items.filter(it=>!it[3]||it[3].includes(role)).map(it=>({label:it[2],icon:ic(it[1]),onClick:this.nav(it[0]),fw:view===it[0]?'800':'600',color:view===it[0]?'var(--primary)':'var(--text-muted)',bg:view===it[0]?'var(--primary-soft)':'transparent'}))})).filter(s=>s.items.length);
+    const crumbName={dashboard:'Dashboard',wallet:'Wallet',analytics:'Analytics',lookup:'Card Lookup',reports:'Reports',profile:'Profile',help:'Help Centre'};
+    out.isApplicationDetail=S.view==='applications'&&!!S.applicationDetail;
+    out.crumb=out.isApplicationDetail?'Distribution Portal / Applications / '+S.applicationDetail.name:'Distribution Portal / '+(M[view]?M[view].title:(crumbName[view]||view));
+
+    out.isDashboard=view==='dashboard'; out.isWallet=view==='wallet'; out.isAnalytics=view==='analytics';
+    out.isLookup=view==='lookup'; out.isReports=view==='reports'; out.isProfile=view==='profile'; out.isHelp=view==='help';
+    out.view=view;
+
+    // ---- dashboard ----
+    if(out.isDashboard){
+      out.greeting='Good morning, '+identities[role][0].split(' ')[0];
+      out.todayLine='Monday 20 July 2026 · '+(isExec?'Network-wide view':role==='TDR'?'Your territory':'Bree Street Rank');
+      out.quickLinks=[{label:'New POS sale',icon:ic('receipt'),onClick:this.nav('pos')},{label:'Daily recon',icon:ic('tasks'),onClick:this.nav('dailyrecon')},{label:'Card lookup',icon:ic('search'),onClick:this.nav('lookup')}];
+      out.dashKpis=[
+        {label:'Active agents',value:'13',icon:ic('users'),soft:'var(--primary-soft)',col:'var(--primary)'},
+        {label:'Total customers',value:'12,418',icon:ic('user'),soft:'var(--green-soft)',col:'var(--green)'},
+        {label:'Cards sold MTD',value:'1,028',icon:ic('card'),soft:'var(--amber-soft)',col:'var(--amber)'},
+        {label:'HQ wallet balance',value:'R 284,610',icon:ic('wallet'),soft:'var(--primary-soft)',col:'var(--primary)'}];
+      out.cardsMtd='1,028';
+      out.chartCards=this.gradBar(this.series(31,600,220),this.months(),640,210);
+      out.chartGrowth=this.areaLine(this.series(17,7000,900).map((v,i,a)=>a.slice(0,i+1).reduce((s,x)=>s+x/10,4000)),this.months(),420,210,v=>(v/1000).toFixed(0)+'k');
+      out.dashActivity=[
+        {who:'Thandi Mokoena',what:'approved deposit slip FNB662148 · R 4,200.00',when:'12 min ago',icon:ic('wallet'),soft:'var(--green-soft)',col:'var(--green)'},
+        {who:'Sipho Ndlovu',what:'submitted daily recon — Bree Street Rank',when:'38 min ago',icon:ic('receipt'),soft:'var(--primary-soft)',col:'var(--primary)'},
+        {who:'System',what:'synced 412 card transactions from FairPay Dash',when:'1 hr ago',icon:ic('card'),soft:'var(--primary-soft)',col:'var(--primary)'},
+        {who:'Kagiso Molefe',what:'completed route survey — Bara → Lenasia',when:'2 hrs ago',icon:ic('route'),soft:'var(--amber-soft)',col:'var(--amber)'},
+        {who:'Nandi Buthelezi',what:'approved agent application APP-0043',when:'3 hrs ago',icon:ic('file'),soft:'var(--green-soft)',col:'var(--green)'}];
+    }
+
+    // ---- generic list ----
+    const conf=M[view];
+    out.isList=!!conf&&!out.isApplicationDetail;
+    if(conf){
+      out.modIcon=ic(conf.icon); out.modIconMuted=ic(conf.icon);
+      out.modTitle=conf.title; out.modSubtitle=conf.sub;
+      out.modCta=(conf.cta&&(isExec||!conf.roles))?conf.cta:(conf.cta&&conf.roles&&conf.roles.includes(role)?conf.cta:null);
+      out.openCreate=this.openCreate;
+      out.modSearchPh='Search '+conf.title.toLowerCase()+'…';
+      out.searchQ=S.searchQ; out.setSearch=this.setSearch;
+      out.hasStatusFilter=!!conf.statuses; out.statusOptions=conf.statuses||[]; out.statusFilter=S.statusFilter; out.setStatusFilter=this.setStatusFilter;
+      out.modHeaders=conf.headers;
+      out.hasModKpis=!!conf.kpisFn; out.modKpis=conf.kpisFn?conf.kpisFn().map(k=>({...k,col:k.col||'var(--text)'})):[];
+      let rows=conf.rowsFn().filter(r=>!(this.deleted[view]&&this.deleted[view][r.id]));
+      rows=rows.map(r=>{ const ov=this.overrides[r.id]; if(ov){ const c=[...r.cells]; c[c.length-1]=this.B(ov); return {...r,cells:c,status:ov,approvable:false}; } return r; });
+      const q=S.searchQ.toLowerCase();
+      if(q) rows=rows.filter(r=>r.cells.some(c=>String(c.t).toLowerCase().includes(q)));
+      if(S.statusFilter!=='all') rows=rows.filter(r=>String(r.status).toUpperCase()===S.statusFilter.toUpperCase());
+      const total=rows.length, per=8, pages=Math.max(1,Math.ceil(total/per)); const page=Math.min(S.page,pages);
+      out.resultCount=total+' record'+(total===1?'':'s');
+      out.modEmpty=total===0;
+      out.showPager=pages>1;
+      out.pageLabel='Page '+page+' of '+pages+' ('+total+' total)';
+      out.prevDisabled=page<=1; out.nextDisabled=page>=pages;
+      out.prevOpacity=page<=1?0.45:1; out.nextOpacity=page>=pages?0.45:1;
+      out.prevPage=this.prevPage; out.nextPage=page>=pages?()=>{}:this.nextPage;
+      out.modRows=rows.slice((page-1)*per,page*per).map(r=>({...r,
+        canEdit:r.canEdit!==false&&(isExec||role==='TDR'),
+        canDelete:r.canDelete!==false&&isExec,
+        onView:view==='applications'?this.openApplicationDetail(r):this.openView(r), onEdit:this.openEdit(r), onDelete:this.openDelete(r)}));
+    }
+
+    // ---- application detail page ----
+    if(out.isApplicationDetail){
+      let d={...S.applicationDetail};
+      const ov=this.overrides[d.id];
+      if(ov){ d={...d,status:ov,approvable:false}; }
+      const stBadge=this.badgeCol(d.status);
+      out.backToApplications=this.closeApplicationDetail;
+      out.appDetailName=d.name;
+      out.appDetailRef=d.ref;
+      out.appDetailInitials=(d.first[0]+d.last[0]).toUpperCase();
+      out.appDetailStatus=String(d.status).replace(/_/g,' ');
+      out.appDetailStatusBg=stBadge[0];
+      out.appDetailStatusFg=stBadge[1];
+      out.appDetailPersonal=[{k:'First name',v:d.first},{k:'Surname',v:d.last},{k:'Mobile number',v:d.mobile},{k:'Email address',v:d.email}];
+      out.appDetailAssignment=[{k:'Reference',v:d.ref},{k:'Submitted',v:d.submitted},{k:'Taxi rank',v:d.rank},{k:'Assigned TDR',v:d.tdr},...(d.status==='APPROVED'?[{k:'Agent type',v:d.source==='INTERNAL'?'Internal':'External'}]:[])];
+      out.appDetailWalletLabel=d.wallet?'Connected':'Not connected';
+      out.appDetailWalletBg=d.wallet?'var(--green-soft)':'var(--red-soft)';
+      out.appDetailWalletFg=d.wallet?'var(--green)':'var(--red)';
+      out.appDetailApprovable=!!d.approvable&&isExec;
+      out.doApproveApp=this.doApproveApp;
+      out.doRejectApp=this.doRejectApp;
+    }
+
+    // ---- wallet ----
+    if(out.isWallet){
+      out.hqBalance='R 284,610.00'; out.chipsSynced='09:42'; out.chipsBalance='R 283,918.45';
+      out.pendingDeps='3'; out.pendingDepsValue='R 14,820.00';
+      out.agentWallets=this.agentOrgs().slice(0,8).map(o=>({name:o.trading,code:o.code,balance:this.money(o.bal),last:['Today 09:12','Yesterday 16:40','18 Jul 11:05','17 Jul 14:22'][parseInt(o.id.slice(3))%4],onAdd:this.addFunds(o.trading)}));
+      out.walletLedger=[
+        ['credit','Bulk deposit disbursement — BD-2026-018','Rank Runners · FNB662148',4200],
+        ['debit','Card stock allocation','Ndlovu Card Services · 200 cards',-11000],
+        ['credit','Deposit slip approved','Mokoena Trading · ABSA114520',2600],
+        ['credit','Manual top-up','Khumalo Cards · winter float',1500],
+        ['debit','Commission payout — June','All agents',-12640],
+        ['credit','Deposit slip approved','Sithole Ventures · FNB661930',3800]
+      ].map(t=>({reason:t[1],meta:t[2],sign:t[0]==='credit'?'+':'−',amount:(t[3]<0?'− ':'+ ')+this.money(Math.abs(t[3])),soft:t[0]==='credit'?'var(--green-soft)':'var(--red-soft)',col:t[0]==='credit'?'var(--green)':'var(--red)'}));
+    }
+
+    // ---- analytics ----
+    if(out.isAnalytics){
+      const tabs=[['mos','Month-on-Month'],['cards','Card Analytics'],['growth','Customer Growth'],['exec','Executive Report']];
+      out.anaTabs=tabs.filter(t=>t[0]!=='exec'||isExec).map(t=>({label:t[1],onClick:()=>this.setState({anaTab:t[0]}),style:{padding:'8px 16px',border:'1px solid '+(S.anaTab===t[0]?'var(--primary)':'var(--border)'),borderRadius:'9px',background:S.anaTab===t[0]?'var(--primary-soft)':'var(--surface)',color:S.anaTab===t[0]?'var(--primary)':'var(--text-muted)',font:'inherit',fontSize:'12.5px',fontWeight:800,cursor:'pointer'}}));
+      out.anaMos=S.anaTab==='mos'; out.anaCards=S.anaTab==='cards'; out.anaGrowth=S.anaTab==='growth'; out.anaExec=S.anaTab==='exec'&&isExec;
+      out.mosKpis=[{label:'Revenue (Jul)',value:'R 486,200',delta:'▲ 8.4% vs Jun',col:'var(--green)'},{label:'Cards sold (Jul)',value:'1,028',delta:'▲ 12.1%',col:'var(--green)'},{label:'Top-up value (Jul)',value:'R 1.24M',delta:'▲ 5.6%',col:'var(--green)'},{label:'Active agents',value:'13',delta:'▼ 1 suspended',col:'var(--red)'}];
+      out.chartMos=this.gradBar(this.series(41,320000,80000),this.months(),920,230,v=>this.moneyShort(v));
+      const locVals=this.locations().map((l,i)=>({name:l,v:Math.round(30000+this.seeded(i+5)()*90000)}));
+      const mxL=Math.max(...locVals.map(x=>x.v));
+      out.mosLocations=locVals.sort((a,b)=>b.v-a.v).map(x=>({name:x.name,pct:Math.round(x.v/mxL*100)+'%',value:this.moneyShort(x.v)}));
+      out.chartCardSales=this.gradBar(this.series(31,600,220),this.months(),440,200);
+      out.chartTopups=this.areaLine(this.series(53,80000,30000),this.months(),440,200,v=>this.moneyShort(v));
+      out.cardStats=[{label:'Active cards',value:'9,412'},{label:'Avg top-up',value:'R 68.40'},{label:'Cards / agent / day',value:'4.6'},{label:'Dormant cards (90d)',value:'1,840'}];
+      out.chartGrowthBig=this.areaLine(this.series(17,7000,900).map((v,i,a)=>a.slice(0,i+1).reduce((s,x)=>s+x/10,4000)),this.months(),920,260,v=>(v/1000).toFixed(0)+'k');
+      out.execHeaders=['MONTH','CARDS SOLD','TOP-UP VALUE','POS REVENUE','COMMISSIONS','NEW CUSTOMERS'];
+      const cs=this.series(31,600,220), tv=this.series(53,80000,30000), pv=this.series(41,320000,80000), nc=this.series(17,300,120);
+      out.execRows=this.months().map((m,i)=>({month:m+(i<5?' 2025':' 2026'),cards:cs[i].toLocaleString('en-US'),topups:this.moneyShort(tv[i]),pos:this.moneyShort(pv[i]),comm:this.moneyShort(pv[i]*0.042),customers:nc[i].toLocaleString('en-US')}));
+    }
+
+    // ---- lookup ----
+    if(out.isLookup){
+      out.lookupQ=S.lookupQ; out.setLookupQ=this.setLookupQ;
+      const all=Array.from({length:14},(_,i)=>{const st=['AVAILABLE','ASSIGNED','SOLD','SOLD'][i%4];const c=this.badgeCol(st);return {pan:'5301 22'+(10+i)+' •••• '+(4100+i*13),status:st,bg:c[0],fg:c[1],customer:st==='SOLD'?this.names()[i%14]:'Unsold',agent:this.agentOrgs()[i%14].trading,balance:st==='SOLD'?this.money(Math.round(20+this.seeded(i)()*300)):'—'};});
+      const q=S.lookupQ.toLowerCase().replace(/\s/g,'');
+      const res=q?all.filter(c=>c.pan.replace(/\s/g,'').includes(q)||c.customer.toLowerCase().includes(S.lookupQ.toLowerCase())):all.slice(0,3);
+      out.lookupResults=res.slice(0,6); out.lookupEmpty=q&&res.length===0;
+    }
+
+    // ---- reports ----
+    if(out.isReports){
+      out.genReport=this.genReport;
+      const reps=[['Q2 2026 Distribution Performance','Apr – Jun 2026','01 Jul 2026','READY'],['June Agent Commission Review','Jun 2026','02 Jul 2026','READY'],['Card Sales Deep-Dive — Gauteng','Jan – Jun 2026','15 Jul 2026','READY'],['July MTD Flash Report','1 – 19 Jul 2026','Today 08:10','GENERATING']];
+      out.reportRows=reps.map(r=>{const c=this.badgeCol(r[3]);return {title:r[0],period:r[1],when:r[2],status:r[3],bg:c[0],fg:c[1]};});
+    }
+
+    // ---- profile ----
+    if(out.isProfile){
+      out.profileFields=[{label:'Name',value:identities[role][0].split(' ')[0]},{label:'Surname',value:identities[role][0].split(' ')[1]},{label:'Email',value:identities[role][0].split(' ')[0].toLowerCase()+'@santaco.co.za'},{label:'Mobile',value:'+27 82 447 1902'}];
+      out.orgFields=[{label:'Organisation',value:'FairPay Distribution HQ'},{label:'Org code',value:'HQ-0001'},{label:'Org type',value:'HQ'},{label:'Wallet UUID',value:'wlt-88c2…4f10'},{label:'Access level',value:role}];
+      out.toastSaved=this.toastSaved; out.toastPass=this.toastPass;
+    }
+
+    // ---- help ----
+    if(out.isHelp){
+      const arts=[['Getting Started','Logging in and navigating the portal','Sign in at /distribution-portal/login with your email and password. Your access level (Executive, TDR or Agent) controls which modules appear in the sidebar. Use the role switcher only in demo mode.'],
+        ['Cards','Selling a transport card at the rank','Open POS Transactions → New Transaction, capture the customer name and mobile, select Card Sale (R 55), then hand over the card. The sale links the card PAN to the customer automatically.'],
+        ['Finance','Submitting a deposit slip','After banking your cash, go to Wallet Deposits → Submit Deposit. Capture the amount, bank reference and deposit date, then photograph the slip. An executive reviews it within one business day.'],
+        ['Daily Ops','Completing your daily reconciliation','At close of day open Daily Recon and submit your transaction count, value and cash received. The variance is calculated automatically — a zero variance is auto-flagged for fast approval.'],
+        ['Field Work','Completing a route survey (TDRs)','Open Route Surveys, select your assignment, and answer each question in the field. GPS points and photos are captured per question. Submit when complete — results can be shared to WhatsApp.']];
+      out.helpArticles=arts.map((a,i)=>({cat:a[0],title:a[1],body:a[2],open:S.helpOpen===i,rot:S.helpOpen===i?'180deg':'0deg',onClick:this.toggleHelp(i),bg:'var(--primary-soft)',fg:'var(--primary)'}));
+    }
+
+    // ---- dialogs ----
+    out.stopProp=this.stopProp; out.closeDialogs=this.closeDialogs;
+    out.detailOpen=!!S.detail;
+    if(S.detail){ out.detailTitle=S.detail.name; out.detailSubtitle=S.detail.detailSubtitle||null; out.detailFields=(S.detail.detail||[]).map(f=>({k:f[0],v:String(f[1])})); out.detailApprovable=!!S.detail.approvable&&isExec; out.doApprove=this.doApprove; out.doReject=this.doReject; }
+    out.formOpen=!!S.form;
+    if(S.form&&conf){ const edit=S.form.mode==='edit';
+      out.formTitle=(edit?'Edit — ':(conf.cta||'New'))+(edit?S.form.row.name:'');
+      out.formCta=edit?'Save changes':'Create';
+      const fields=conf.form||[['Name','',1]];
+      out.formFields=fields.map(f=>{ const isSel=Array.isArray(f[1]);
+        let val='';
+        if(edit&&S.form.row.detail){ const key=f[0].toLowerCase().split(' ')[0]; const hit=S.form.row.detail.find(d=>String(d[0]).toLowerCase().indexOf(key)>=0); if(hit) val=String(hit[1]); }
+        return {label:f[0],span:f[2]?'1 / -1':'auto',isSelect:isSel,isInput:!isSel,options:isSel?f[1]:null,
+          value:val,ph:isSel?'':String(f[1]||''),ff:f[3]?"'JetBrains Mono',monospace":'inherit'};});
+      out.submitForm=this.submitForm;
+    }
+    out.deleteOpen=!!S.del;
+    if(S.del){ out.deleteTitle='Delete '+(conf?conf.title.replace(/s$/,'').toLowerCase():'record'); out.deleteName=S.del.name; out.confirmDelete=this.confirmDelete; }
+    out.toastMsg=S.toast;
+    return out;
+  }
+}
+</script>
+</body>
+</html>

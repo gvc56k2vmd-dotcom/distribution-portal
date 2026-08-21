@@ -1,0 +1,8 @@
+{
+  "name": "fairpay-distribution-portal",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix api start",
+    "dev": "npm --prefix api run dev"
+  }
+}
